@@ -25,7 +25,7 @@ jobs:
       matrix:
         homeassistant:
           - "2026.4.0"
-          - "2026.12.0"
+          - "2026.12.1"
 
     steps:
       - name: Checkout
@@ -63,17 +63,17 @@ jobs:
           ' xsense-minimum-tests "$(id -un)" "$PATH" "$(command -v python)"
 
       - name: Run test suite
-        if: matrix.homeassistant == '2026.12.0'
+        if: matrix.homeassistant == '2026.12.1'
         env:
           PYTEST_DISABLE_PLUGIN_AUTOLOAD: "1"
         run: python -m pytest -p pytest_asyncio.plugin -q
 
       - name: Install browser test dependencies
-        if: matrix.homeassistant == '2026.12.0'
+        if: matrix.homeassistant == '2026.12.1'
         run: |
           python -m pip install -r requirements-ui-test.txt
           python -m playwright install --with-deps chromium
 
       - name: Test recordings panel in all supported languages
-        if: matrix.homeassistant == '2026.12.0'
+        if: matrix.homeassistant == '2026.12.1'
         run: python scripts/test-recordings-panel-browser.py
