@@ -1,5 +1,5 @@
-# Keep the AWS SDK and Paho floors compatible with Home Assistant 2025.3.
-boto3>=1.34.131
-botocore>=1.34.131
+# Keep the AWS SDK floors compatible with Home Assistant 2026.4.
+boto3>=1.37.1
+botocore>=1.37.1
 pycognito==2024.5.1
 paho-mqtt>=2.1.0

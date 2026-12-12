@@ -15,7 +15,7 @@
   <a href="https://github.com/Wheemer/ha-xsense/commits/main/"><img src="https://img.shields.io/github/last-commit/Wheemer/ha-xsense/main?style=flat-square&amp;logo=github&amp;label=Last%20commit" alt="Last commit on main"></a>
   <a href="readme/README_en.md"><img src="https://img.shields.io/badge/Docs-Setup-blue?style=flat-square" alt="Setup documentation"></a>
   <a href="UPDATING.md"><img src="https://img.shields.io/badge/HACS-Not%20listed-blue?style=flat-square" alt="Not in the default HACS catalog"></a>
-  <a href="UPDATING.md"><img src="https://img.shields.io/badge/Home%20Assistant-2025.3.0%2B-18BCF2?style=flat-square&amp;logo=homeassistant&amp;logoColor=white" alt="Requires Home Assistant 2025.3.0 or newer"></a>
+  <a href="UPDATING.md"><img src="https://img.shields.io/badge/Home%20Assistant-2026.4.0%2B-18BCF2?style=flat-square&amp;logo=homeassistant&amp;logoColor=white" alt="Requires Home Assistant 2026.4.0 or newer"></a>
 </p>
 
 ## Overview (English) / Überblick (Deutsch)
