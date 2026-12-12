@@ -1,30 +1,22 @@
-# X-Sense Home Security for Home Assistant
-
-<p align="center">
-  <img src="https://img.shields.io/github/release/Jarnsen/ha-xsense-component_test.svg?style=plastic" alt="GitHub Release">
-  <img src="https://img.shields.io/github/issues/Jarnsen/ha-xsense-component_test.svg?style=plastic" alt="GitHub issues">
-  <img src="https://img.shields.io/github/stars/Jarnsen/ha-xsense-component_test.svg?style=plastic" alt="GitHub Stars">
-  <img src="https://img.shields.io/github/last-commit/Jarnsen/ha-xsense-component_test.svg?style=plastic" alt="GitHub Last Commit">
-  <img src="https://img.shields.io/badge/docs-excellent-brightgreen.svg?style=plastic" alt="Documentation">
-  <img src="https://img.shields.io/badge/HACS-Custom-blue.svg?style=plastic" alt="HACS Status">
-  <img src="https://img.shields.io/badge/Home%20Assistant-%3E%3D%202025.3.0-brightgreen.svg?style=plastic" alt="Home Assistant">
-  <a href="https://discord.com/invite/5phHHgGb3V"><img src="https://img.shields.io/discord/1118894710027731025.svg?style=plastic&amp;logo=discord&amp;label=Discord" alt="Discord"></a>
-  <a href="https://www.youtube.com/watch?v=3CCKK-qX-YA"><img src="https://img.shields.io/badge/Watch%20on-YouTube-red.svg?style=plastic&amp;logo=youtube" alt="YouTube Video"></a>
-</p>
-
----
-
 <p align="center">
   <img src="assets/home-assistant-wordmark-color-on-dark.png#gh-dark-mode-only" width="640" alt="Home Assistant">
   <img src="assets/home-assistant-wordmark-color-on-light.png#gh-light-mode-only" width="640" alt="Home Assistant">
 </p>
-
 
 <p align="center">
   <img src="custom_components/xsense/brand/dark_logo@2x.png#gh-dark-mode-only" width="426" alt="X-Sense">
   <img src="custom_components/xsense/brand/logo@2x.png#gh-light-mode-only" width="426" alt="X-Sense">
 </p>
 
+<p align="center">
+  <a href="https://github.com/Wheemer/ha-xsense/releases"><img src="https://img.shields.io/badge/Release-Unreleased-lightgrey?style=flat-square&amp;logo=github" alt="No releases have been published on this fork yet"></a>
+  <a href="https://github.com/Wheemer/ha-xsense/issues"><img src="https://img.shields.io/github/issues/Wheemer/ha-xsense?style=flat-square&amp;logo=github&amp;label=Open%20issues" alt="Open GitHub issues"></a>
+  <a href="https://github.com/Wheemer/ha-xsense/stargazers"><img src="https://img.shields.io/github/stars/Wheemer/ha-xsense?style=flat-square&amp;logo=github&amp;label=Stars" alt="GitHub stars"></a>
+  <a href="https://github.com/Wheemer/ha-xsense/commits/main/"><img src="https://img.shields.io/github/last-commit/Wheemer/ha-xsense/main?style=flat-square&amp;logo=github&amp;label=Last%20commit" alt="Last commit on main"></a>
+  <a href="readme/README_en.md"><img src="https://img.shields.io/badge/Docs-Setup-blue?style=flat-square" alt="Setup documentation"></a>
+  <a href="UPDATING.md"><img src="https://img.shields.io/badge/HACS-Not%20listed-blue?style=flat-square" alt="Not in the default HACS catalog"></a>
+  <a href="UPDATING.md"><img src="https://img.shields.io/badge/Home%20Assistant-2025.3.0%2B-18BCF2?style=flat-square&amp;logo=homeassistant&amp;logoColor=white" alt="Requires Home Assistant 2025.3.0 or newer"></a>
+</p>
 
 ## Overview (English) / Überblick (Deutsch)
 
