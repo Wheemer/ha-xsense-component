@@ -9,12 +9,10 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Wheemer/ha-xsense/releases"><img src="https://img.shields.io/badge/Release-Unreleased-lightgrey?style=flat-square&amp;logo=github" alt="No releases have been published on this fork yet"></a>
+  <a href="https://github.com/Wheemer/ha-xsense/releases/latest"><img src="https://img.shields.io/github/v/release/Wheemer/ha-xsense?style=flat-square&amp;logo=github&amp;label=Release" alt="Latest release"></a>
   <a href="https://github.com/Wheemer/ha-xsense/issues"><img src="https://img.shields.io/github/issues/Wheemer/ha-xsense?style=flat-square&amp;logo=github&amp;label=Open%20issues" alt="Open GitHub issues"></a>
   <a href="https://github.com/Wheemer/ha-xsense/stargazers"><img src="https://img.shields.io/github/stars/Wheemer/ha-xsense?style=flat-square&amp;logo=github&amp;label=Stars" alt="GitHub stars"></a>
   <a href="https://github.com/Wheemer/ha-xsense/commits/main/"><img src="https://img.shields.io/github/last-commit/Wheemer/ha-xsense/main?style=flat-square&amp;logo=github&amp;label=Last%20commit" alt="Last commit on main"></a>
-  <a href="readme/README_en.md"><img src="https://img.shields.io/badge/Docs-Setup-blue?style=flat-square" alt="Setup documentation"></a>
-  <a href="UPDATING.md"><img src="https://img.shields.io/badge/HACS-Not%20listed-blue?style=flat-square" alt="Not in the default HACS catalog"></a>
   <a href="UPDATING.md"><img src="https://img.shields.io/badge/Home%20Assistant-2026.4.0%2B-18BCF2?style=flat-square&amp;logo=homeassistant&amp;logoColor=white" alt="Requires Home Assistant 2026.4.0 or newer"></a>
 </p>
 
@@ -66,3 +64,10 @@ Dieses Repository enthält die Home Assistant-Integration für X-Sense-Geräte. 
 If a language is missing, please let us know, and we will do our best to add it.
 
 Falls eine Sprache fehlt, lassen Sie es uns wissen, und wir bemühen uns, diese hinzuzufügen.
+
+## Credits
+
+- [Theo Snel](https://github.com/theosnel) for the original Home Assistant integration and [python-xsense](https://github.com/theosnel/python-xsense) library that this project builds on.
+- [Jarnsen](https://github.com/Jarnsen/ha-xsense-component_test) for the earlier community integration and its development history.
+- [Steve Reid (Wheemer)](https://github.com/Wheemer) for ongoing maintenance and development of this repository.
+- [All contributors](https://github.com/Wheemer/ha-xsense/graphs/contributors), translators, and users who share diagnostics, report issues, and test with their devices.
