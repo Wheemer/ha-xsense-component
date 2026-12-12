@@ -8,6 +8,7 @@ import os
 import shutil
 import subprocess
 import tempfile
+from copy import deepcopy
 from datetime import UTC, datetime, timedelta
 from pathlib import Path, PurePosixPath
 from stat import S_ISDIR, S_ISREG
@@ -15,7 +16,6 @@ from time import monotonic, time
 from typing import Any
 from urllib.parse import parse_qsl, quote, urlencode, urljoin, urlparse
 from weakref import WeakValueDictionary
-from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 import voluptuous as vol
 from homeassistant.components.media_player import MediaClass
@@ -78,6 +78,11 @@ from .python_xsense.event_parser import (
     camera_library_records,
 )
 from .recordings_gate import has_any_camera_entities
+from .recordings_io import (
+    async_recording_job,
+    recording_config_snapshot,
+    recording_ffmpeg_binary,
+)
 
 MIME_TYPE = "video/mp4"
 HLS_MIME_TYPE = "application/vnd.apple.mpegurl"
@@ -438,7 +443,8 @@ async def async_extract_camera_event_snapshot(
     if not video_url:
         return None
     try:
-        result = await hass.async_add_executor_job(
+        result = await async_recording_job(
+            hass,
             _extract_camera_event_snapshot,
             video_url,
         )
@@ -981,7 +987,8 @@ def async_schedule_hls_playback_profile_migration(
                 if state.get("generation") != generation:
                     stats["interrupted"] = True
                     break
-                result = await hass.async_add_executor_job(
+                result = await async_recording_job(
+                    hass,
                     _migrate_hls_cache_dir,
                     cache_dir,
                 )
@@ -1106,15 +1113,11 @@ class XSenseRecordingsMediaSource(MediaSource):
             raise Unresolvable("Unknown X-Sense camera")
 
         if entry_id and serial and not clip_date and not start:
-            dated_clips = []
-            for clip in camera.get("clips", []):
-                if clip.get("date") and await self._async_clip_visible_for_media_mode(
-                    entry_id,
-                    clip,
-                ):
-                    dated_clips.append(clip)
+            dated_clips = await self._async_browse_clips(
+                entry_id, camera.get("clips", []), thumbnails=False
+            )
             dates = sorted(
-                {clip.get("date") for clip in dated_clips},
+                {clip.get("date") for clip in dated_clips if clip.get("date")},
                 reverse=_sort_descending(
                     self.hass,
                     entry_id,
@@ -1166,13 +1169,9 @@ class XSenseRecordingsMediaSource(MediaSource):
                     DEFAULT_RECORDING_MEDIA_CLIPS_ORDER,
                 ),
             )
-            visible_clips = []
-            for clip in clips:
-                if clip.get("start") and await self._async_clip_visible_for_media_mode(
-                    entry_id,
-                    clip,
-                ):
-                    visible_clips.append(clip)
+            visible_clips = await self._async_browse_clips(
+                entry_id, [clip for clip in clips if clip.get("start")]
+            )
             children = []
             for clip in visible_clips:
                 children.append(
@@ -1245,7 +1244,7 @@ class XSenseRecordingsMediaSource(MediaSource):
 
         resolved_url = await self._async_cached_playback_url(clip)
         hls_ready = await self._async_hls_ready(clip)
-        output_path = _clip_cache_path(clip)
+        output_path = await self._async_file_job(_clip_cache_path, clip)
         local_path = (
             None
             if hls_ready
@@ -1289,10 +1288,10 @@ class XSenseRecordingsMediaSource(MediaSource):
         self, clip: dict[str, Any], direct_url: str
     ) -> str:
         """Cache one recording while its per-clip cache lock is held."""
-        output_path = _clip_cache_path(clip)
+        output_path = await self._async_file_job(_clip_cache_path, clip)
         if await self._async_hls_ready(clip):
             await self._async_file_job(_unlink_missing_ok, output_path)
-            return _local_media_url(_hls_playlist_cache_path(clip))
+            return await self._async_file_job(_cached_hls_url, clip)
         if _is_hls_playlist_uri(direct_url):
             try:
                 hls = await self._async_cache_hls_clip(direct_url, clip)
@@ -1317,9 +1316,9 @@ class XSenseRecordingsMediaSource(MediaSource):
                     },
                 )
                 await self._async_file_job(_unlink_missing_ok, output_path)
-                return _local_media_url(_hls_playlist_cache_path(clip))
+                return await self._async_file_job(_cached_hls_url, clip)
         if await self._async_mp4_ready(output_path):
-            return _local_media_url(output_path)
+            return await self._async_file_job(_local_media_url, output_path)
         if await self._async_path_ready(output_path):
             LOGGER.debug(
                 "X-Sense direct recording cache is not browser-playable; replacing it: %s",
@@ -1351,7 +1350,7 @@ class XSenseRecordingsMediaSource(MediaSource):
                     "download_elapsed_ms": download.get("elapsed_ms"),
                 },
             )
-            return _local_media_url(output_path)
+            return await self._async_file_job(_local_media_url, output_path)
         mp4_signature = await self._async_mp4_signature_present(output_path)
         if _is_hls_content_type(download.get("content_type")):
             try:
@@ -1378,7 +1377,7 @@ class XSenseRecordingsMediaSource(MediaSource):
                     },
                 )
                 await self._async_file_job(_unlink_missing_ok, output_path)
-                return _local_media_url(_hls_playlist_cache_path(clip))
+                return await self._async_file_job(_cached_hls_url, clip)
         LOGGER.debug(
             "X-Sense direct recording download was not playable: %s",
             {
@@ -1417,7 +1416,7 @@ class XSenseRecordingsMediaSource(MediaSource):
         clip: dict[str, Any],
     ) -> dict[str, Any]:
         """Cache one HLS playlist and its referenced media files."""
-        cache_dir = _hls_cache_dir(clip)
+        cache_dir = await self._async_file_job(_hls_cache_dir, clip)
         staging_dir = _hls_staging_cache_dir(cache_dir)
         started_at = monotonic()
         state = {
@@ -1626,7 +1625,7 @@ class XSenseRecordingsMediaSource(MediaSource):
         if not thumbnail_url.startswith(("http://", "https://")):
             return False
         await _async_claim_recording_cache(self.hass, clip, activate=True)
-        output_path = _clip_thumbnail_cache_path(clip)
+        output_path = await self._async_file_job(_clip_thumbnail_cache_path, clip)
         if await self._async_path_ready(output_path):
             async_schedule_temporary_recording_cleanup(self.hass, clip)
             return False
@@ -1673,7 +1672,7 @@ class XSenseRecordingsMediaSource(MediaSource):
     async def _async_cached_media_ready(self, clip: dict[str, Any]) -> bool:
         """Return whether cached MP4 or HLS media exists for a clip."""
         return await self._async_hls_ready(clip) or await self._async_mp4_ready(
-            _clip_cache_path(clip)
+            await self._async_file_job(_clip_cache_path, clip)
         )
 
     async def _async_cleanup_legacy_mp4_cache(self, clip: dict[str, Any]) -> None:
@@ -1682,22 +1681,23 @@ class XSenseRecordingsMediaSource(MediaSource):
             return
         await self._async_file_job(
             _unlink_missing_ok,
-            _clip_cache_path(clip),
+            await self._async_file_job(_clip_cache_path, clip),
         )
 
     async def _async_cached_media_url(self, clip: dict[str, Any]) -> str:
         """Return a local media URL for cached MP4 or HLS media."""
         if await self._async_hls_ready(clip):
-            return _local_media_url(_hls_playlist_cache_path(clip))
-        if await self._async_mp4_ready(_clip_cache_path(clip)):
-            return _local_media_url(_clip_cache_path(clip))
+            return await self._async_file_job(_cached_hls_url, clip)
+        path = await self._async_file_job(_clip_cache_path, clip)
+        if await self._async_mp4_ready(path):
+            return await self._async_file_job(_local_media_url, path)
         return ""
 
     async def _async_cached_media_format(self, clip: dict[str, Any]) -> str:
         """Return the cached media format for diagnostics."""
         if await self._async_hls_ready(clip):
             return "hls"
-        if await self._async_mp4_ready(_clip_cache_path(clip)):
+        if await self._async_mp4_ready(await self._async_file_job(_clip_cache_path, clip)):
             return "mp4"
         return ""
 
@@ -1721,20 +1721,20 @@ class XSenseRecordingsMediaSource(MediaSource):
 
     async def _async_clip_thumbnail_url(self, clip: dict[str, Any]) -> str:
         """Return a cached thumbnail URL when available without blocking the loop."""
-        thumbnail_path = _clip_thumbnail_cache_path(clip)
-        if await self._async_path_ready(thumbnail_path):
-            return _local_media_url(thumbnail_path)
-        if clip.get("thumbnail_url"):
-            return recording_thumbnail_api_url(clip)
-        return ""
+        return await self._async_file_job(_clip_thumbnail_url, clip)
+
+    async def _async_browse_clips(self, entry_id, clips, *, thumbnails=True):
+        """Inspect a stable browse snapshot in one filesystem job."""
+        return await self._async_file_job(
+            _browse_clip_snapshots,
+            deepcopy(clips),
+            _recording_media_sync_enabled(self.hass, entry_id),
+            thumbnails,
+        )
 
     async def _async_file_job(self, func, *args):
         """Run a small filesystem helper off the event loop."""
-        async_add_executor_job = getattr(self.hass, "async_add_executor_job", None)
-        if async_add_executor_job is not None:
-            job = asyncio.ensure_future(async_add_executor_job(func, *args))
-        else:
-            job = asyncio.create_task(asyncio.to_thread(func, *args))
+        job = asyncio.ensure_future(async_recording_job(self.hass, func, *args))
         try:
             return await asyncio.shield(job)
         except asyncio.CancelledError:
@@ -1767,7 +1767,7 @@ class XSenseRecordingsMediaSource(MediaSource):
             for clip in pending:
                 if await async_recording_cache_suppressed(self.hass, clip):
                     continue
-                if await self._async_path_ready(_clip_thumbnail_cache_path(clip)):
+                if await self._async_file_job(_thumbnail_cached, clip):
                     continue
                 requested += 1
                 if requested > THUMBNAIL_WARMUP_LIMIT:
@@ -1808,10 +1808,12 @@ class XSenseRecordingsMediaSource(MediaSource):
             if warning := index.get("warning"):
                 warnings.append(str(warning))
             generated_at = generated_at or index.get("generated_at")
+        merged_cameras = _merge_event_recording_clips(self.hass, cameras, defer_paths=True)
+        merged_cameras = await self._async_file_job(_hydrate_merged_recording_paths, merged_cameras)
         return {
             "generated_at": generated_at,
             "warning": "; ".join(warnings) if warnings else None,
-            "cameras": _merge_event_recording_clips(self.hass, cameras),
+            "cameras": merged_cameras,
         }
 
     @staticmethod
@@ -1902,8 +1904,39 @@ class XSenseRecordingsMediaSource(MediaSource):
             can_play=_clip_media_playable(clip),
             can_expand=False,
             children=[],
-            thumbnail=await self._async_clip_thumbnail_url(clip) or None,
+            thumbnail=(
+                clip["_browse_thumbnail_url"]
+                if "_browse_thumbnail_url" in clip
+                else await self._async_clip_thumbnail_url(clip)
+            ) or None,
         )
+
+
+def _cached_hls_url(clip: dict[str, Any]) -> str:
+    return _local_media_url(_hls_playlist_cache_path(clip))
+
+
+def _thumbnail_cached(clip: dict[str, Any]) -> bool:
+    return _path_ready(_clip_thumbnail_cache_path(clip))
+
+
+def _clip_thumbnail_url(clip: dict[str, Any]) -> str:
+    """Resolve and inspect thumbnail paths only inside a filesystem worker."""
+    thumbnail_path = _clip_thumbnail_cache_path(clip)
+    if _path_ready(thumbnail_path):
+        return _local_media_url(thumbnail_path)
+    return recording_thumbnail_api_url(clip) if clip.get("thumbnail_url") else ""
+
+
+def _browse_clip_snapshots(clips, sync_enabled, thumbnails):
+    visible = []
+    for clip in clips:
+        if sync_enabled and not (_hls_ready(clip) or _mp4_ready(_clip_cache_path(clip))):
+            continue
+        if thumbnails:
+            clip["_browse_thumbnail_url"] = _clip_thumbnail_url(clip)
+        visible.append(clip)
+    return visible
 
 
 class XSenseRecordingIndex:
@@ -1970,14 +2003,13 @@ class XSenseRecordingIndex:
         loaded = await self._store.async_load()
         self._cache = loaded if isinstance(loaded, dict) else None
         if self._cache:
-            root = _recording_media_root(self.hass, self.entry_id).as_posix()
-            for camera in self._cache.get("cameras", []):
-                for clip in camera.get("clips", []):
-                    clip["media_root"] = root
-                    clip["cached_url"] = _local_media_url(_clip_cache_path(clip))
-                    clip["cached_thumbnail_url"] = _local_media_url(
-                        _clip_thumbnail_cache_path(clip)
-                    ) if clip.get("thumbnail_url") else ""
+            settings = recording_config_snapshot(
+                self.hass, {"cameras": [{"entry_id": self.entry_id}]}
+            )
+            self._cache = await async_recording_job(
+                self.hass, _restore_recording_index_paths,
+                settings, self.entry_id, deepcopy(self._cache),
+            )
         self._loaded = True
 
     async def async_clear(self) -> None:
@@ -2019,13 +2051,15 @@ class XSenseRecordingIndex:
         )
         records = camera_library_records(history)
         clips_by_serial: dict[str, list[dict[str, Any]]] = {serial: [] for serial in serials}
-        media_root = _recording_media_root(self.hass, self.entry_id)
-        for record in records:
-            clip = _recording_clip_from_record(
-                self.entry_id, cameras, record, media_root
-            )
-            if clip is not None:
-                clips_by_serial.setdefault(clip["serial"], []).append(clip)
+        settings = recording_config_snapshot(
+            self.hass, {"cameras": [{"entry_id": self.entry_id}]}
+        )
+        clips = await async_recording_job(
+            self.hass, _recording_clips_from_records,
+            settings, self.entry_id, deepcopy(cameras), deepcopy(records),
+        )
+        for clip in clips:
+            clips_by_serial.setdefault(clip["serial"], []).append(clip)
 
         indexed_cameras = []
         sort_reverse = _sort_descending(
@@ -2055,6 +2089,27 @@ class XSenseRecordingIndex:
             "lookback_days": RECORDING_LOOKBACK_DAYS,
             "cameras": indexed_cameras,
         }
+
+
+def _restore_recording_index_paths(settings, entry_id, index):
+    root = _recording_media_root(settings, entry_id).as_posix()
+    for camera in index.get("cameras", []):
+        for clip in camera.get("clips", []):
+            clip["media_root"] = root
+            clip["cached_url"] = _local_media_url(_clip_cache_path(clip))
+            clip["cached_thumbnail_url"] = (
+                _local_media_url(_clip_thumbnail_cache_path(clip))
+                if clip.get("thumbnail_url") else ""
+            )
+    return index
+
+
+def _recording_clips_from_records(settings, entry_id, cameras, records):
+    root = _recording_media_root(settings, entry_id)
+    return [
+        clip for record in records
+        if (clip := _recording_clip_from_record(entry_id, cameras, record, root)) is not None
+    ]
 
 
 def _recording_index_manager(
@@ -2307,6 +2362,8 @@ def _remember_event_recording_clip(hass: HomeAssistant, clip: dict[str, Any]) ->
 def _merge_event_recording_clips(
     hass: HomeAssistant,
     cameras: list[dict[str, Any]],
+    *,
+    defer_paths: bool = False,
 ) -> list[dict[str, Any]]:
     """Return cameras with fresh event clips merged into the recording index."""
     if not cameras:
@@ -2360,14 +2417,29 @@ def _merge_event_recording_clips(
                         clips[index] = {**clips[index], **dict(clip)}
                         if current_root:
                             clips[index]["media_root"] = current_root
-                            clips[index]["cached_url"] = _local_media_url(_clip_cache_path(clips[index]))
-                            clips[index]["cached_thumbnail_url"] = _local_media_url(_clip_thumbnail_cache_path(clips[index]))
+                            if defer_paths:
+                                clips[index]["_refresh_recording_paths"] = True
+                            else:
+                                _refresh_clip_paths(clips[index])
                     continue
                 clip_indexes_by_start[start_int] = len(clips)
                 clips.append(dict(clip))
             clips.sort(key=_clip_start_for_sort, reverse=True)
             camera["clips"] = clips
     return merged
+
+
+def _refresh_clip_paths(clip):
+    clip["cached_url"] = _local_media_url(_clip_cache_path(clip))
+    clip["cached_thumbnail_url"] = _local_media_url(_clip_thumbnail_cache_path(clip))
+
+
+def _hydrate_merged_recording_paths(cameras):
+    for camera in cameras:
+        for clip in camera.get("clips", []):
+            if clip.pop("_refresh_recording_paths", False):
+                _refresh_clip_paths(clip)
+    return cameras
 
 
 def _clip_start_for_sort(clip: dict[str, Any]) -> int:
@@ -2648,7 +2720,7 @@ def _write_cache_file(path: Path, payload: bytes) -> None:
 
 def _extract_camera_event_snapshot(video_url: str) -> dict[str, Any]:
     """Extract the first complete video frame without retaining the recording."""
-    ffmpeg = shutil.which("ffmpeg")
+    ffmpeg = shutil.which(recording_ffmpeg_binary())
     if not ffmpeg:
         return {"reason": "ffmpeg_unavailable"}
     # Let ffmpeg select the highest-resolution video variant from HLS masters.
@@ -2906,7 +2978,7 @@ def _create_hls_leading_playback_segment(
     the HA proxy replaces only that segment's unusable audio with valid silence.
     The following source segments, including their real audio, remain unchanged.
     """
-    ffmpeg = shutil.which("ffmpeg")
+    ffmpeg = shutil.which(recording_ffmpeg_binary())
     output_path = _hls_leading_playback_segment_path(path)
     if not ffmpeg or not _path_ready(path):
         return False, {"reason": "ffmpeg_unavailable"}
@@ -4574,10 +4646,9 @@ def _clip_date(start: int) -> str:
 
 def _clip_title(start: int, end: int) -> str:
     try:
-        time_zone = ZoneInfo("UTC")
-        start_dt = datetime.fromtimestamp(start, time_zone)
-        end_dt = datetime.fromtimestamp(end, time_zone)
-    except (ZoneInfoNotFoundError, ValueError, OSError):
+        start_dt = datetime.fromtimestamp(start, UTC)
+        end_dt = datetime.fromtimestamp(end, UTC)
+    except (OverflowError, ValueError, OSError):
         return f"{start}-{end}"
     return f"{start_dt:%H:%M:%S} - {end_dt:%H:%M:%S}"
 

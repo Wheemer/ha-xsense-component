@@ -168,6 +168,8 @@ async def test_viewer_wins_prune_waits_for_token_publication(runtime):
     reading, finish = asyncio.Event(), asyncio.Event()
 
     async def read(fn, *args):
+        if fn is not r.http._hls_playlist_for_response:
+            return await asyncio.to_thread(fn, *args)
         reading.set()
         await finish.wait()
         return fn(*args)
@@ -248,6 +250,8 @@ async def test_cancelled_viewer_releases_mutex_and_owned_token(runtime):
     reading = asyncio.Event()
 
     async def read(fn, *args):
+        if fn is not r.http._hls_playlist_for_response:
+            return await asyncio.to_thread(fn, *args)
         reading.set()
         await asyncio.Future()
 
