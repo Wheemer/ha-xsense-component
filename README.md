@@ -69,6 +69,4 @@ Falls eine Sprache fehlt, lassen Sie es uns wissen, und wir bemühen uns, diese 
 ## Credits
 
 - [Theo Snel](https://github.com/theosnel) for the original Home Assistant integration and [python-xsense](https://github.com/theosnel/python-xsense) library that this project builds on.
-- [Jarnsen](https://github.com/Jarnsen/ha-xsense-component_test) for the earlier community integration and its development history.
-- [Steve Reid (Wheemer)](https://github.com/Wheemer) for ongoing maintenance and development of this repository.
-- [All contributors](https://github.com/Wheemer/ha-xsense/graphs/contributors), translators, and users who share diagnostics, report issues, and test with their devices.
+- [Jarnsen](https://github.com/Jarnsen/ha-xsense-component_test) for the original community integration.
