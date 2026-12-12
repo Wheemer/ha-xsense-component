@@ -26,6 +26,13 @@ from custom_components.xsense.sensor import SENSORS as NUMERIC_SENSORS
 from custom_components.xsense.switch import SWITCHES
 
 
+def setting_coordinator(**state):
+    """Use the real coordinator's operation ownership in command-only tests."""
+    coordinator = object.__new__(XSenseDataUpdateCoordinator)
+    coordinator.__dict__.update(state)
+    return coordinator
+
+
 @pytest.mark.asyncio
 async def test_paired_schedule_uses_child_request_and_only_matching_mqtt_confirmation():
     house = SimpleNamespace(
@@ -81,7 +88,7 @@ async def test_paired_schedule_uses_child_request_and_only_matching_mqtt_confirm
 
     client.api_call = AsyncMock(side_effect=write)
     mqtt = SimpleNamespace(connected=True, async_subscribe=subscribe)
-    coordinator = SimpleNamespace(
+    coordinator = setting_coordinator(
         _pending_paired_schedules=set(), mqtt_server=lambda host: mqtt,
         xsense=client, async_update_listeners=Mock(),
     )
@@ -384,7 +391,7 @@ async def test_sbs0a_setting_requires_accepted_write_and_matching_report(key, va
         }), retain=retained))
 
     mqtt = SimpleNamespace(connected=True, async_subscribe=subscribe)
-    coordinator = SimpleNamespace(
+    coordinator = setting_coordinator(
         _sbs0a_pending_settings=set(), mqtt_server=lambda host: mqtt,
         xsense=SimpleNamespace(do_thing=write), async_update_listeners=Mock(),
     )
@@ -500,7 +507,7 @@ async def test_sbs0a_setting_cleans_up_without_applying_on_failure(cancel):
         raise APIFailure("write rejected")
 
     mqtt = SimpleNamespace(connected=True, async_subscribe=subscribe)
-    coordinator = SimpleNamespace(
+    coordinator = setting_coordinator(
         _sbs0a_pending_settings=set(), mqtt_server=lambda host: mqtt,
         xsense=SimpleNamespace(do_thing=write), async_update_listeners=Mock(),
     )

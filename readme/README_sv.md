@@ -20,7 +20,7 @@ Den här integrationen installeras som ett anpassat HACS-repository. Om uppdater
 
 Entity changes: [X-Sense Entity Changes](../ENTITY_CHANGES.md).
 ## Installation
-Lägg till `https://github.com/Jarnsen/ha-xsense-component_test` som anpassat repository i HACS, ladda ned integrationen, följ HACS anvisning för omstart och konfigurera sedan integrationen med X-Sense-kontot för Home Assistant.
+Lägg till `https://github.com/Wheemer/ha-xsense` som anpassat repository i HACS, ladda ned integrationen, följ HACS anvisning för omstart och konfigurera sedan integrationen med X-Sense-kontot för Home Assistant.
 
 
 ## Detaljerad installation med skärmbilder
@@ -29,7 +29,7 @@ Lägg till `https://github.com/Jarnsen/ha-xsense-component_test` som anpassat re
 
 ![X-Sense device sharing screen](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/9cc18693-5f37-49c5-a67d-22602fa7eef5)
 
-2. Lägg till `https://github.com/Jarnsen/ha-xsense-component_test` som ett anpassat repository i HACS.
+2. Lägg till `https://github.com/Wheemer/ha-xsense` som ett anpassat repository i HACS.
 
 ![HACS download screen](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/3220c686-f53f-4766-9523-e3272a6ff104)
 
@@ -68,7 +68,7 @@ Kamerans SD-kortinspelningar visas i X-Sense Recordings. Endast uppspelning är 
 <!-- xsense-cache-entry-ownership -->
 Ägarskap för lokala inspelningar spåras separat för varje integrationspost. Om en post rensas bevaras inspelningar som behålls av en annan post. Befintliga cachekontroller förblir oförändrade.
 
-[![Importera blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FJarnsen%2Fha-xsense-component_test%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fcamera_ai_notification.yaml)
+[![Importera blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fcamera_ai_notification.yaml)
 
 Kamerarörelse finns både som en binärsensor med Detekterad/Klar och som en Motion-engångshändelse för varje ny detektering. AI Detection är en engångshändelse. För `event.received` krävs `options.event_type`: `motion` för rörelse eller en AI-typ som stöds, till exempel `person`. Blueprinten använder `xsense_camera_event` och filtrerar på vald entitet.
 
@@ -96,11 +96,11 @@ SKP0A-knappsatsen publicerar inte varje enskild knapptryckning. Den publicerar e
 
 Använd den medföljande enkelkodsritningen för att köra Home Assistant-åtgärder för en vald kod. Du kan valfritt kräva att lägesknappen Home, Away eller Disarmed används för att skicka koden, och eventuellt begränsa automatiseringen till ett serienummer på tangentbordet.
 
-[![Importera ritning](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FJarnsen%2Fha-xsense-component_test%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_action.yaml)
+[![Importera ritning](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_action.yaml)
 
 Använd routerritningen när du vill att en automatisering ska mappa flera knappsatskoder till olika Home Assistant-åtgärder.
 
-[![Importera routerplan](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FJarnsen%2Fha-xsense-component_test%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_router.yaml)
+[![Importera routerplan](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_router.yaml)
 
 Knapparna för knappsatsläge fungerar som sändningsknappar. Om det valda läget redan är aktivt kan det hända att X-Sense inte publicerar en ny händelse, så välj en av de för närvarande inaktiva lägesknapparna när du skickar en kod.
 

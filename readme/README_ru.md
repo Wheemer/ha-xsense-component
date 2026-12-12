@@ -63,7 +63,7 @@ ____________________________________________________________
   Перейдите на панели HACS в настройки и добавьте репозиторий в качестве пользовательского источника.
 
 3. **Добавьте репозиторий**:
-  Введите URL репозитория: `https://github.com/Jarnsen/ha-xsense-component_test`
+  Введите URL репозитория: `https://github.com/Wheemer/ha-xsense`
 
   ![HACS custom repository screen](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/48c23cf0-a212-4889-8d08-f995ff2fd5d7)
 
@@ -128,7 +128,7 @@ ____________________________________________________________
 <!-- xsense-cache-entry-ownership -->
 Принадлежность локальных записей отслеживается отдельно для каждой записи интеграции. Очистка одной записи интеграции сохраняет видеозаписи, удерживаемые другой. Существующие элементы управления кэшем остаются без изменений.
 
-[![Импортировать blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FJarnsen%2Fha-xsense-component_test%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fcamera_ai_notification.yaml)
+[![Импортировать blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fcamera_ai_notification.yaml)
 
 Движение камеры доступно и как бинарный датчик Обнаружено/Свободно, и как разовое событие Motion для каждого нового обнаружения. AI Detection — разовое событие. Для `event.received` параметр `options.event_type` обязателен: `motion` для движения или поддерживаемый тип ИИ, например `person`. Blueprint использует `xsense_camera_event` с фильтром по выбранной сущности.
 
@@ -156,11 +156,11 @@ ____________________________________________________________
 
 Используйте включенную схему единого кода для запуска действий Home Assistant для одного выбранного кода. При желании вы можете потребовать кнопку режима Home, Away или Disarmed, используемую для отправки кода, и дополнительно ограничить автоматизацию одним серийным номером клавиатуры.
 
-[![Импортировать схему](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FJarnsen%2Fha-xsense-component_test%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_action.yaml)
+[![Импортировать схему](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_action.yaml)
 
 Используйте схему маршрутизатора, если вы хотите, чтобы одна автоматизация сопоставляла несколько кодов клавиатуры с разными действиями Home Assistant.
 
-[![Импортировать схему маршрутизатора](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FJarnsen%2Fha-xsense-component_test%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_router.yaml)
+[![Импортировать схему маршрутизатора](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_router.yaml)
 
 Кнопки режима клавиатуры действуют как кнопки отправки. Если выбранный режим уже активен, X-Sense может не опубликовать новое событие, поэтому при отправке кода выберите одну из кнопок неактивного в данный момент режима.
 

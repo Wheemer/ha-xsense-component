@@ -12,11 +12,11 @@
     "http",
     "panel_custom"
   ],
-  "documentation": "https://github.com/Jarnsen/ha-xsense-component_test",
+  "documentation": "https://github.com/Wheemer/ha-xsense",
   "homekit": {},
   "integration_type": "hub",
   "iot_class": "cloud_polling",
-  "issue_tracker": "https://github.com/Jarnsen/ha-xsense-component_test/issues",
+  "issue_tracker": "https://github.com/Wheemer/ha-xsense/issues",
   "requirements": [
     "boto3>=1.37.1",
     "botocore>=1.37.1",
@@ -24,6 +24,6 @@
     "paho-mqtt>=2.1.0"
   ],
   "ssdp": [],
-  "version": "1.6.9-2",
+  "version": "1.6.9",
   "zeroconf": []
 }

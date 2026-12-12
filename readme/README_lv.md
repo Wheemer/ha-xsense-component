@@ -20,7 +20,7 @@ Ja joprojām izmantojat vecu `v1.2.6.x` versiju, atjauniniet uz `v1.3.14` vai ja
 
 Entity changes: [X-Sense Entity Changes](../ENTITY_CHANGES.md).
 ## Instalēšana
-HACS pievienojiet pielāgoto repozitoriju `https://github.com/Jarnsen/ha-xsense-component_test`, lejupielādējiet integrāciju, izpildiet HACS restartēšanas norādījumus un konfigurējiet to ar Home Assistant paredzēto X-Sense kontu.
+HACS pievienojiet pielāgoto repozitoriju `https://github.com/Wheemer/ha-xsense`, lejupielādējiet integrāciju, izpildiet HACS restartēšanas norādījumus un konfigurējiet to ar Home Assistant paredzēto X-Sense kontu.
 
 
 ## Detalizēta iestatīšana ar ekrānuzņēmumiem
@@ -29,7 +29,7 @@ HACS pievienojiet pielāgoto repozitoriju `https://github.com/Jarnsen/ha-xsense-
 
 ![X-Sense device sharing screen](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/9cc18693-5f37-49c5-a67d-22602fa7eef5)
 
-2. HACS pievienojiet `https://github.com/Jarnsen/ha-xsense-component_test` kā pielāgotu repozitoriju.
+2. HACS pievienojiet `https://github.com/Wheemer/ha-xsense` kā pielāgotu repozitoriju.
 
 ![HACS download screen](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/3220c686-f53f-4766-9523-e3272a6ff104)
 
@@ -68,7 +68,7 @@ Kameras SD kartes ieraksti tiek parādīti X-Sense Recordings. Tikai atskaņoša
 <!-- xsense-cache-entry-ownership -->
 Vietējo ierakstu piederība tiek uzskaitīta katram integrācijas ierakstam atsevišķi. Iztīrot viena integrācijas ieraksta kešatmiņu, tiek saglabāti ieraksti, ko patur cits integrācijas ieraksts. Esošās kešatmiņas vadīklas paliek nemainīgas.
 
-[![Importēt blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FJarnsen%2Fha-xsense-component_test%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fcamera_ai_notification.yaml)
+[![Importēt blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fcamera_ai_notification.yaml)
 
 Kameras kustība ir pieejama gan kā binārais sensors Noteikts/Brīvs, gan kā vienreizējs Motion notikums katrai jaunai noteikšanai. AI Detection ir vienreizējs notikums. Izmantojot `event.received`, `options.event_type` ir obligāts: `motion` kustībai vai atbalstīts AI tips, piemēram, `person`. Blueprint izmanto `xsense_camera_event` un filtrē pēc izvēlētās entītijas.
 
@@ -96,11 +96,11 @@ SKP0A tastatūra nepublicē katru atsevišķu taustiņu nospiešanu. Tas public�
 
 Izmantojiet iekļauto viena koda projektu, lai veiktu Home Assistant darbības vienam atlasītajam kodam. Varat pēc izvēles pieprasīt režīma pogu Home, Away vai Disarmed, ko izmanto, lai iesniegtu kodu, un pēc izvēles ierobežot automatizāciju līdz vienam tastatūras sērijas numuram.
 
-[![Importēt projektu](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FJarnsen%2Fha-xsense-component_test%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_action.yaml)
+[![Importēt projektu](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_action.yaml)
 
 Izmantojiet maršrutētāja projektu, ja vēlaties, lai viena automatizācija noteiktu vairākus tastatūras kodus ar dažādām Home Assistant darbībām.
 
-[![Importēt maršrutētāja projektu](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FJarnsen%2Fha-xsense-component_test%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_router.yaml)
+[![Importēt maršrutētāja projektu](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_router.yaml)
 
 Tastatūras režīma pogas darbojas kā iesniegšanas pogas. Ja izvēlētais režīms jau ir aktīvs, X-Sense var nepublicēt jaunu notikumu, tāpēc, iesniedzot kodu, izvēlieties kādu no pašlaik neaktīvā režīma pogām.
 

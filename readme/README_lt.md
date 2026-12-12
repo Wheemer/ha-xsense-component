@@ -20,7 +20,7 @@ Jei vis dar naudojate seną `v1.2.6.x` versiją, atnaujinkite į `v1.3.14` arba 
 
 Entity changes: [X-Sense Entity Changes](../ENTITY_CHANGES.md).
 ## Diegimas
-HACS pridėkite pasirinktinę saugyklą `https://github.com/Jarnsen/ha-xsense-component_test`, atsisiųskite integraciją, vykdykite HACS paleidimo iš naujo nurodymus ir sukonfigūruokite ją su Home Assistant skirta X-Sense paskyra.
+HACS pridėkite pasirinktinę saugyklą `https://github.com/Wheemer/ha-xsense`, atsisiųskite integraciją, vykdykite HACS paleidimo iš naujo nurodymus ir sukonfigūruokite ją su Home Assistant skirta X-Sense paskyra.
 
 
 ## Išsamus nustatymas su ekrano nuotraukomis
@@ -29,7 +29,7 @@ HACS pridėkite pasirinktinę saugyklą `https://github.com/Jarnsen/ha-xsense-co
 
 ![X-Sense device sharing screen](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/9cc18693-5f37-49c5-a67d-22602fa7eef5)
 
-2. HACS pridėkite `https://github.com/Jarnsen/ha-xsense-component_test` kaip pasirinktinę saugyklą.
+2. HACS pridėkite `https://github.com/Wheemer/ha-xsense` kaip pasirinktinę saugyklą.
 
 ![HACS download screen](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/3220c686-f53f-4766-9523-e3272a6ff104)
 
@@ -68,7 +68,7 @@ Fotoaparato SD kortelės įrašai rodomi X-Sense Recordings. Tik atkūrimas yra 
 <!-- xsense-cache-entry-ownership -->
 Vietinių įrašų priklausomybė sekama atskirai kiekvienam integracijos įrašui. Išvalius vieno integracijos įrašo podėlį, kito integracijos įrašo saugomi įrašai išlieka. Esami podėlio valdikliai nesikeičia.
 
-[![Importuoti blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FJarnsen%2Fha-xsense-component_test%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fcamera_ai_notification.yaml)
+[![Importuoti blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fcamera_ai_notification.yaml)
 
 Kameros judėjimas pateikiamas ir kaip Aptikta/Laisva dvejetainis jutiklis, ir kaip vienkartinis Motion įvykis kiekvienam naujam aptikimui. AI Detection yra vienkartinis įvykis. Naudojant `event.received`, būtinas `options.event_type`: `motion` judėjimui arba palaikomas AI tipas, pvz., `person`. Blueprint naudoja `xsense_camera_event` ir filtruoja pagal pasirinktą objektą.
 
@@ -96,11 +96,11 @@ SKP0A klaviatūra neskelbia kiekvieno atskiro klavišo paspaudimo. Jis paskelbia
 
 Norėdami atlikti Home Assistant veiksmus vienam pasirinktam kodui, naudokite pridedamą vieno kodo projektą. Galite pasirinktinai reikalauti Home, Away arba Disarmed režimo mygtuko, naudojamo kodui pateikti, ir pasirinktinai apriboti automatizavimą iki vieno klaviatūros serijos numerio.
 
-[![Importuoti brėžinį](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FJarnsen%2Fha-xsense-component_test%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_action.yaml)
+[![Importuoti brėžinį](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_action.yaml)
 
 Naudokite maršrutizatoriaus projektą, kai norite, kad viena automatika susietų kelis klaviatūros kodus su skirtingais Home Assistant veiksmais.
 
-[![Importuokite maršrutizatoriaus projektą](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FJarnsen%2Fha-xsense-component_test%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_router.yaml)
+[![Importuokite maršrutizatoriaus projektą](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_router.yaml)
 
 Klaviatūros režimo mygtukai veikia kaip pateikimo mygtukai. Jei pasirinktas režimas jau aktyvus, X-Sense gali neskelbti naujo įvykio, todėl pateikdami kodą pasirinkite vieną iš šiuo metu neaktyvių režimo mygtukų.
 

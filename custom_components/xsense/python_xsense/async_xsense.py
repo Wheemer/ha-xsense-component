@@ -6,8 +6,10 @@ import math
 import re
 import socket
 from contextlib import AsyncExitStack, asynccontextmanager
+from contextvars import ContextVar
 from copy import copy
 from datetime import UTC, datetime
+from functools import wraps
 from typing import Any
 
 import aiohttp
@@ -23,6 +25,36 @@ from .station import Station
 from .webrtc_trace import trace_host, trace_id
 
 LOGGER = logging.getLogger(__name__)
+
+
+async def _response_object(response, service: str) -> dict:
+    try:
+        value = await response.json()
+    except (ValueError, aiohttp.ContentTypeError) as error:
+        raise APIFailure(f"Cannot understand {service} response") from error
+    if not isinstance(value, dict):
+        raise APIFailure(f"Cannot understand {service} response")
+    return value
+
+
+def _serialized_camera_settings(method):
+    """Serialize companion payload reads, writes and cache updates per camera."""
+    @wraps(method)
+    async def update(self, camera, *args, **kwargs):
+        key = _normalized_camera_serial(getattr(camera, "sn", None)) or _camera_addx_serial(camera)
+        locks = self.__dict__.setdefault("_camera_settings_locks", {})
+        async with locks.setdefault(key, asyncio.Lock()):
+            return await method(self, camera, *args, **kwargs)
+    return update
+
+
+def _schedule_zone_options(station: Station, fallback: str) -> dict:
+    valid = bool_state(station.data.get("timeZoneValid")) is True
+    return {
+        "timeZone": (station.data.get("zoneName") if valid else None) or fallback,
+        **({"newTimeZoneMode": "1"} if valid else {}),
+    }
+
 
 CAMERA_TYPES = {"SSC0A", "SSC0B"}
 _CAMERA_VIDEO_RESOLUTIONS = {
@@ -519,6 +551,19 @@ def comfort_pair(value, default: list[float]) -> list[float]:
 
 
 class AsyncXSense(XSenseBase):
+    @property
+    def _lastres(self):
+        """Preserve the legacy response accessor without crossing async tasks."""
+        context = self.__dict__.get("_response_context")
+        return context.get() if context is not None else None
+
+    @_lastres.setter
+    def _lastres(self, response):
+        context = self.__dict__.get("_response_context")
+        if context is None:
+            context = self._response_context = ContextVar("xsense_response", default=None)
+        context.set(response)
+
     def __init__(self, session=None, language: str | None = None):
         super().__init__()
         self.session = session
@@ -669,7 +714,7 @@ class AsyncXSense(XSenseBase):
             headers={"Authorization": self.access_token},
         ) as response:
             self._lastres = response
-            data = await response.json()
+            data = await _response_object(response, "X-Sense AI service")
 
             if response.status >= 400:
                 LOGGER.debug(
@@ -1073,13 +1118,15 @@ class AsyncXSense(XSenseBase):
             serialNumber=_camera_addx_serial(camera),
         )
 
-    async def query_camera_sd_card_format(self, camera: Entity) -> dict:
+    async def query_camera_sd_card_format(self, camera: Entity, *, queue_id: str) -> dict:
         """Return the APK SD-card format status response for a camera."""
+        if not isinstance(queue_id, str) or not queue_id.strip():
+            raise ValueError("SD format status requires the server-issued queue ID")
         data = await self._camera_addx_call(
             camera,
             "/device/querySdCardFormat",
             serialNumber=_camera_addx_serial(camera),
-            queueId=_camera_addx_serial(camera),
+            queueId=queue_id,
         )
         LOGGER.debug(
             "X-Sense camera SD card format response: %s",
@@ -1351,7 +1398,7 @@ class AsyncXSense(XSenseBase):
             headers={"Authorization": self.access_token},
         ) as response:
             self._lastres = response
-            data = await response.json()
+            data = await _response_object(response, "X-Sense IPC")
 
             if response.status >= 400:
                 LOGGER.debug(
@@ -1416,7 +1463,7 @@ class AsyncXSense(XSenseBase):
             },
         ) as response:
             self._lastres = response
-            result = await response.json()
+            result = await _response_object(response, "X-Sense ADDX")
 
             if response.status >= 400:
                 LOGGER.debug(
@@ -1971,6 +2018,7 @@ class AsyncXSense(XSenseBase):
         house.stations[station.entity_id] = station
         return station
 
+    @_serialized_camera_settings
     async def update_camera_config(self, camera: Entity, **updates):
         """Write camera user config through the Android app endpoint."""
         payload = _camera_user_config_payload(camera, updates)
@@ -1985,6 +2033,7 @@ class AsyncXSense(XSenseBase):
         )
         camera.set_data(updates)
 
+    @_serialized_camera_settings
     async def update_camera_audio(self, camera: Entity, **updates):
         """Write camera audio config through the Android app endpoint."""
         device_audio = {
@@ -2201,6 +2250,7 @@ class AsyncXSense(XSenseBase):
         )
         camera.set_data(updates)
 
+    @_serialized_camera_settings
     async def update_camera_ai_notification(
         self, camera: Entity, event_object: str, enabled: bool
     ) -> None:
@@ -3226,12 +3276,11 @@ class AsyncXSense(XSenseBase):
             stationId=station.entity_id,
             schedName=name,
             deviceIds=[entity.entity_id],
-            timeZone=time_zone,
+            **_schedule_zone_options(station, time_zone),
             startTime=schedule_time(start_time),
             endTime=schedule_time(end_time),
             isEnable="1" if enabled else "0",
             weekDays=schedule_week_days(week_days),
-            newTimeZoneMode="1",
         )
 
     async def update_light_schedule(
@@ -3252,12 +3301,11 @@ class AsyncXSense(XSenseBase):
             stationId=station.entity_id,
             schedId=schedule_id,
             deviceId=entity.entity_id,
-            timeZone=time_zone,
+            **_schedule_zone_options(station, time_zone),
             startTime=schedule_time(start_time),
             endTime=schedule_time(end_time),
             isEnable="1" if enabled else "0",
             weekDays=schedule_week_days(week_days),
-            newTimeZoneMode="1",
         )
 
     async def rename_light_schedule(
@@ -3314,12 +3362,11 @@ class AsyncXSense(XSenseBase):
             stationId=station.entity_id,
             deviceId=entity.entity_id,
             schedName=name,
-            timeZone=time_zone,
+            **_schedule_zone_options(station, time_zone),
             startTime=schedule_time(start_time),
             endTime=schedule_time(end_time),
             isEnable="1" if enabled else "0",
             weekDays=schedule_week_days(week_days),
-            newTimeZoneMode="1",
         )
 
     async def update_mailbox_schedule(
@@ -3340,12 +3387,11 @@ class AsyncXSense(XSenseBase):
             stationId=station.entity_id,
             deviceId=entity.entity_id,
             schedId=schedule_id,
-            timeZone=time_zone,
+            **_schedule_zone_options(station, time_zone),
             startTime=schedule_time(start_time),
             endTime=schedule_time(end_time),
             isEnable="1" if enabled else "0",
             weekDays=schedule_week_days(week_days),
-            newTimeZoneMode="1",
         )
 
     async def rename_mailbox_schedule(

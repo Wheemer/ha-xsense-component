@@ -20,7 +20,7 @@ Denne integration installeres som et brugerdefineret HACS-repository. Hvis opdat
 
 Entity changes: [X-Sense Entity Changes](../ENTITY_CHANGES.md).
 ## Installation
-Tilføj `https://github.com/Jarnsen/ha-xsense-component_test` som brugerdefineret repository i HACS, download integrationen, følg HACS' genstartsvejledning, og konfigurer derefter integrationen med X-Sense-kontoen til Home Assistant.
+Tilføj `https://github.com/Wheemer/ha-xsense` som brugerdefineret repository i HACS, download integrationen, følg HACS' genstartsvejledning, og konfigurer derefter integrationen med X-Sense-kontoen til Home Assistant.
 
 
 ## Detaljeret opsætning med skærmbilleder
@@ -29,7 +29,7 @@ Tilføj `https://github.com/Jarnsen/ha-xsense-component_test` som brugerdefinere
 
 ![X-Sense device sharing screen](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/9cc18693-5f37-49c5-a67d-22602fa7eef5)
 
-2. Tilføj `https://github.com/Jarnsen/ha-xsense-component_test` som et brugerdefineret repository i HACS.
+2. Tilføj `https://github.com/Wheemer/ha-xsense` som et brugerdefineret repository i HACS.
 
 ![HACS download screen](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/3220c686-f53f-4766-9523-e3272a6ff104)
 
@@ -68,7 +68,7 @@ Kamera SD-kort optagelser vises i X-Sense Recordings. Kun afspilning er standard
 <!-- xsense-cache-entry-ownership -->
 Ejerskab af lokale optagelser registreres separat for hver integrationspost. Rydning af én post bevarer optagelser, som en anden post gemmer. De eksisterende cachekontroller er uændrede.
 
-[![Importer blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FJarnsen%2Fha-xsense-component_test%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fcamera_ai_notification.yaml)
+[![Importer blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fcamera_ai_notification.yaml)
 
 Kamerabevægelse er tilgængelig både som en Detekteret/Fri-binærsensor og som en Motion-engangshændelse for hver ny registrering. AI Detection er en engangshændelse. Ved `event.received` er `options.event_type` påkrævet: `motion` for bevægelse eller en understøttet AI-type som `person`. Blueprintet bruger `xsense_camera_event` og filtrerer efter den valgte entitet.
 
@@ -96,11 +96,11 @@ SKP0A-tastaturet udgiver ikke hvert enkelt tastetryk. Den udgiver en tastaturhæ
 
 Brug den medfølgende enkeltkode-plan til at køre Home Assistant-handlinger for én valgt kode. Du kan valgfrit kræve, at tilstandsknappen Home, Away eller Disarmed bruges til at sende koden, og eventuelt begrænse automatiseringen til ét tastaturserienummer.
 
-[![Import Blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FJarnsen%2Fha-xsense-component_test%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_action.yaml)
+[![Import Blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_action.yaml)
 
 Brug routerplanen, når du vil have én automatisering til at knytte flere tastaturkoder til forskellige Home Assistant-handlinger.
 
-[![Importer router Blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FJarnsen%2Fha-xsense-component_test%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_router.yaml)
+[![Importer router Blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_router.yaml)
 
 Tastaturtilstandsknapperne fungerer som afsendelsesknapper. Hvis den valgte tilstand allerede er aktiv, udgiver X-Sense muligvis ikke en ny begivenhed, så vælg en af ​​de aktuelt inaktive tilstandsknapper, når du indsender en kode.
 

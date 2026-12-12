@@ -20,7 +20,7 @@ Tato integrace se instaluje jako vlastní repozitář HACS. Pokud se aktualizace
 
 Entity changes: [X-Sense Entity Changes](../ENTITY_CHANGES.md).
 ## Instalace
-V HACS přidejte vlastní repozitář `https://github.com/Jarnsen/ha-xsense-component_test`, integraci stáhněte, restartujte Home Assistant podle pokynů HACS a potom integraci nastavte pomocí účtu X-Sense určeného pro Home Assistant.
+V HACS přidejte vlastní repozitář `https://github.com/Wheemer/ha-xsense`, integraci stáhněte, restartujte Home Assistant podle pokynů HACS a potom integraci nastavte pomocí účtu X-Sense určeného pro Home Assistant.
 
 
 ## Podrobné nastavení se snímky obrazovky
@@ -29,7 +29,7 @@ V HACS přidejte vlastní repozitář `https://github.com/Jarnsen/ha-xsense-comp
 
 ![X-Sense device sharing screen](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/9cc18693-5f37-49c5-a67d-22602fa7eef5)
 
-2. V HACS přidejte vlastní repozitář `https://github.com/Jarnsen/ha-xsense-component_test`.
+2. V HACS přidejte vlastní repozitář `https://github.com/Wheemer/ha-xsense`.
 
 ![HACS download screen](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/3220c686-f53f-4766-9523-e3272a6ff104)
 
@@ -68,7 +68,7 @@ Záznamy z fotoaparátu na SD kartu se objeví v X-Sense Recordings. Výchozím 
 <!-- xsense-cache-entry-ownership -->
 Vlastnictví místních záznamů se sleduje samostatně pro každou položku integrace. Vymazání záznamů jedné položky zachová záznamy uchovávané jinou položkou. Stávající ovládání mezipaměti se nemění.
 
-[![Importovat blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FJarnsen%2Fha-xsense-component_test%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fcamera_ai_notification.yaml)
+[![Importovat blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fcamera_ai_notification.yaml)
 
 Pohyb kamery je k dispozici jako binární senzor Detekováno/Volno i jako jednorázová událost Motion pro každou novou detekci. AI Detection je jednorázová událost. U `event.received` je `options.event_type` povinné: `motion` pro pohyb nebo podporovaný typ AI, například `person`. Blueprint používá `xsense_camera_event` a filtruje podle vybrané entity.
 
@@ -96,11 +96,11 @@ Klávesnice SKP0A nepublikuje každé jednotlivé stisknutí klávesy. Po odesl�
 
 Použijte přiložený plán s jedním kódem ke spuštění akcí Home Assistant pro jeden vybraný kód. Volitelně můžete vyžadovat tlačítko režimu Home, Away nebo Disarmed používané k odeslání kódu a volitelně omezit automatizaci na jedno sériové číslo klávesnice.
 
-[![Importovat plán](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FJarnsen%2Fha-xsense-component_test%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_action.yaml)
+[![Importovat plán](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_action.yaml)
 
 Použijte plán routeru, když chcete, aby jedna automatizace mapovala několik kódů klávesnice na různé akce Home Assistant.
 
-[![Importujte plán routeru](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FJarnsen%2Fha-xsense-component_test%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_router.yaml)
+[![Importujte plán routeru](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_router.yaml)
 
 Tlačítka režimu klávesnice fungují jako tlačítka pro odeslání. Pokud je vybraný režim již aktivní, X-Sense nemusí publikovat novou událost, takže při odesílání kódu vyberte jedno z aktuálně neaktivních tlačítek režimu.
 

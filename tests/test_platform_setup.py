@@ -870,7 +870,7 @@ def test_ai_notification_blueprint_has_import_source_metadata():
     source_url = blueprint["blueprint"]["source_url"]
 
     assert source_url == (
-        "https://github.com/Jarnsen/ha-xsense-component_test/blob/main/"
+        "https://github.com/Wheemer/ha-xsense/blob/main/"
         "blueprints/automation/xsense/camera_ai_notification.yaml"
     )
 
@@ -899,7 +899,7 @@ def test_keypad_code_blueprint_has_import_source_metadata():
     source_url = blueprint["blueprint"]["source_url"]
 
     assert source_url == (
-        "https://github.com/Jarnsen/ha-xsense-component_test/blob/main/"
+        "https://github.com/Wheemer/ha-xsense/blob/main/"
         "blueprints/automation/xsense/keypad_code_action.yaml"
     )
 
@@ -925,7 +925,7 @@ def test_keypad_code_router_blueprint_has_import_source_metadata():
     source_url = blueprint["blueprint"]["source_url"]
 
     assert source_url == (
-        "https://github.com/Jarnsen/ha-xsense-component_test/blob/main/"
+        "https://github.com/Wheemer/ha-xsense/blob/main/"
         "blueprints/automation/xsense/keypad_code_router.yaml"
     )
 
@@ -1035,12 +1035,12 @@ def test_keypad_code_router_blueprint_maps_multiple_codes_to_actions():
 
 def test_ai_notification_blueprint_docs_use_github_file_import_url():
     expected_urls = (
-        ("blueprint_url=https%3A%2F%2Fgithub.com%2FJarnsen%2F"
-        "ha-xsense-component_test%2Fblob%2Fmain%2Fblueprints%2F"
+        ("blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2F"
+        "ha-xsense%2Fblob%2Fmain%2Fblueprints%2F"
         "automation%2Fxsense%2Fcamera_ai_notification.yaml"),
-        ("ha-xsense-component_test%2Fblob%2Fmain%2Fblueprints%2F"
+        ("ha-xsense%2Fblob%2Fmain%2Fblueprints%2F"
         "automation%2Fxsense%2Fkeypad_code_action.yaml"),
-        ("ha-xsense-component_test%2Fblob%2Fmain%2Fblueprints%2F"
+        ("ha-xsense%2Fblob%2Fmain%2Fblueprints%2F"
         "automation%2Fxsense%2Fkeypad_code_router.yaml"),
     )
 

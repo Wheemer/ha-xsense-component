@@ -63,7 +63,7 @@ ____________________________________________________________
   HACS ダッシュボードの設定に移動し、このリポジトリをカスタムソースとして追加します。
 
 3. **リポジトリを追加**：
-  リポジトリの URL を入力します：`https://github.com/Jarnsen/ha-xsense-component_test`
+  リポジトリの URL を入力します：`https://github.com/Wheemer/ha-xsense`
 
   ![HACS custom repository screen](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/48c23cf0-a212-4889-8d08-f995ff2fd5d7)
 
@@ -127,7 +127,7 @@ Motion イベントに X-Sense 再生メタデータが含まれている場合�
 <!-- xsense-cache-entry-ownership -->
 ローカル録画の所有関係は、インテグレーションのエントリごとに管理されます。あるエントリのキャッシュを削除しても、別のエントリが保持している録画は削除されません。既存のキャッシュ操作は変わりません。
 
-[![blueprint をインポート](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FJarnsen%2Fha-xsense-component_test%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fcamera_ai_notification.yaml)
+[![blueprint をインポート](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fcamera_ai_notification.yaml)
 
 カメラの Motion は、現在の検出/クリア状態を示すバイナリセンサーと、新しい検出ごとに1回発生する Motion イベントの両方で利用できます。AI Detection は1回限りのイベントです。`event.received` では `options.event_type` が必須です。動きには `motion`、AI 検出には `person` などの対応する種類を指定してください。付属の blueprint は `xsense_camera_event` を使用し、選択したエンティティで絞り込みます。
 
@@ -155,11 +155,11 @@ SKP0A キーパッドは、個々のキーの押下をすべて公開するわ�
 
 付属の単一コード ブループリントを使用して、選択した 1 つのコードに対して Home Assistant アクションを実行します。オプションで、コードの送信に使用する Home、Away、または Disarmed モード ボタンを要求したり、オートメーションを 1 つのキーパッド シリアル番号に制限したりできます。
 
-[![ブループリントのインポート](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FJarnsen%2Fha-xsense-component_test%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_action.yaml)
+[![ブループリントのインポート](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_action.yaml)
 
 1 つのオートメーションで複数のキーパッド コードを異なる Home Assistant アクションにマップする場合は、ルーター ブループリントを使用します。
 
-[![ルーターのブループリントをインポートする](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FJarnsen%2Fha-xsense-component_test%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_router.yaml)
+[![ルーターのブループリントをインポートする](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_router.yaml)
 
 キーパッド モード ボタンは送信ボタンとして機能します。選択したモードがすでにアクティブな場合、X-Sense は新しいイベントを発行できない可能性があるため、コードを送信するときに現在非アクティブなモード ボタンの 1 つを選択してください。
 

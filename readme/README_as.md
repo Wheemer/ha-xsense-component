@@ -50,7 +50,7 @@ ____________________________________________________________
   HACS dashboard-ৰ ছেটিংছ-ত repository-টো কাষ্টম উৎস হিচাপে add কৰক।
 
 3. **Repository যোগ কৰক**:
-  Repository URL লিখক: `https://github.com/Jarnsen/ha-xsense-component_test`
+  Repository URL লিখক: `https://github.com/Wheemer/ha-xsense`
 
 4. **একীকৰণ ডাউনলোড আৰু সংস্থাপন কৰক**:
   HACS-ত integration বিচাৰি download/install কৰক। Installation-ৰ পিছত Home Assistant interface-ৰ পৰা configure কৰিব পাৰি।
@@ -72,7 +72,7 @@ Installation আৰু configuration সফল হলে integration Home Assist
 
 ![X-Sense device sharing screen](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/9cc18693-5f37-49c5-a67d-22602fa7eef5)
 
-2. HACS-ত custom repository হিচাপে `https://github.com/Jarnsen/ha-xsense-component_test` যোগ কৰক।
+2. HACS-ত custom repository হিচাপে `https://github.com/Wheemer/ha-xsense` যোগ কৰক।
 
 ![HACS download screen](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/3220c686-f53f-4766-9523-e3272a6ff104)
 
@@ -213,7 +213,7 @@ ____________________________________________________________
 <!-- xsense-cache-entry-ownership -->
 স্থানীয় ৰেকৰ্ডিঙৰ মালিকানা প্ৰতিটো সংযোজন প্ৰৱিষ্টিৰ বাবে পৃথককৈ ৰখা হয়। এটা প্ৰৱিষ্টিৰ ৰেকৰ্ডিং মচিলে আন এটা প্ৰৱিষ্টিয়ে ৰাখি থোৱা ৰেকৰ্ডিং অক্ষত থাকে। বৰ্তমানৰ কেশ্ব নিয়ন্ত্ৰণসমূহ সলনি নহয়।
 
-[![Blueprint import কৰক](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FJarnsen%2Fha-xsense-component_test%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fcamera_ai_notification.yaml)
+[![Blueprint import কৰক](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fcamera_ai_notification.yaml)
 
 Camera Motion বৰ্তমানৰ Detected/Clear অৱস্থাৰ বাবে binary sensor আৰু প্ৰতিটো নতুন detection-ৰ বাবে এককালীন Motion event, দুয়োটা ৰূপতে উপলব্ধ। AI Detection এককালীন event। `event.received` ৰ বাবে `options.event_type` বাধ্যতামূলক: গতিৰ বাবে `motion` বা সমৰ্থিত AI ধৰণ যেনে `person` বাছক। Blueprint এ `xsense_camera_event` ব্যৱহাৰ কৰে আৰু নিৰ্বাচিত entity অনুসৰি ফিল্টাৰ কৰে।
 
@@ -241,11 +241,11 @@ SKP0A কিপেডে প্ৰতিটো ব্যক্তিগত ক�
 
 এটা নিৰ্বাচিত ক'ডৰ বাবে Home Assistant কাৰ্য্যসমূহ চলাবলৈ অন্তৰ্ভুক্ত একক-ক'ড ব্লুপ্ৰিণ্ট ব্যৱহাৰ কৰক। আপুনি বৈকল্পিকভাৱে ক'ড জমা দিবলে ব্যৱহৃত Home, Away, বা Disarmed ধৰণ বুটামৰ প্ৰয়োজন হব পাৰে, আৰু বৈকল্পিকভাৱে স্বয়ংক্ৰিয়কৰণ এটা কিপেড ক্ৰমিক নম্বৰত সীমিত কৰিব পাৰে।
 
-[![আমদানি ব্লুপ্ৰিণ্ট](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FJarnsen%2Fha-xsense-component_test%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_action.yaml)
+[![আমদানি ব্লুপ্ৰিণ্ট](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_action.yaml)
 
 ৰাউটাৰ ব্লুপ্ৰিণ্ট ব্যৱহাৰ কৰক যেতিয়া আপুনি এটা স্বয়ংক্ৰিয়কৰণ বিচাৰে কেইবাটাও কিপেড ক'ডক বিভিন্ন Home Assistant কাৰ্য্যসমূহলে মেপ কৰিবলে।
 
-[![ৰাউটাৰ ব্লুপ্ৰিণ্ট আমদানি কৰক](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FJarnsen%2Fha-xsense-component_test%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_router.yaml)
+[![ৰাউটাৰ ব্লুপ্ৰিণ্ট আমদানি কৰক](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_router.yaml)
 
 কিপেড মোড বুটামসমূহে জমা বুটাম হিচাপে কাম কৰে। যদি নিৰ্বাচিত ধৰণ ইতিমধ্যে সক্ৰিয়, X-Sense এ এটা নতুন ইভেন্ট প্ৰকাশ নকৰিবও পাৰে, গতিকে এটা ক'ড জমা দিয়াৰ সময়ত বৰ্তমানে নিষ্ক্ৰিয় ধৰণ বুটামসমূহৰ এটা বাছক।
 

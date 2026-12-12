@@ -50,7 +50,7 @@ ____________________________________________________________
   در تنظیمات HACS، این مخزن را به‌عنوان منبع سفارشی اضافه کنید.
 
 3. **مخزن را اضافه کنید**:
-  URL مخزن را وارد کنید: `https://github.com/Jarnsen/ha-xsense-component_test`
+  URL مخزن را وارد کنید: `https://github.com/Wheemer/ha-xsense`
 
 4. **یکپارچه‌سازی را دانلود و نصب کنید**:
   یکپارچه‌سازی را در HACS پیدا کرده، دانلود و نصب کنید. پس از نصب، پیکربندی از رابط Home Assistant انجام می‌شود.
@@ -72,7 +72,7 @@ ____________________________________________________________
 
 ![X-Sense device sharing screen](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/9cc18693-5f37-49c5-a67d-22602fa7eef5)
 
-2. در HACS مخزن `https://github.com/Jarnsen/ha-xsense-component_test` را به‌عنوان مخزن سفارشی اضافه کنید.
+2. در HACS مخزن `https://github.com/Wheemer/ha-xsense` را به‌عنوان مخزن سفارشی اضافه کنید.
 
 ![HACS download screen](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/3220c686-f53f-4766-9523-e3272a6ff104)
 
@@ -213,7 +213,7 @@ ____________________________________________________________
 <!-- xsense-cache-entry-ownership -->
 مالکیت ضبط‌های محلی برای هر ورودی یکپارچه‌سازی جداگانه ثبت می‌شود. پاک کردن یک ورودی، ضبط‌های نگهداری‌شده توسط ورودی دیگر را حفظ می‌کند. کنترل‌های فعلی حافظه پنهان بدون تغییر باقی می‌مانند.
 
-[![وارد کردن blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FJarnsen%2Fha-xsense-component_test%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fcamera_ai_notification.yaml)
+[![وارد کردن blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fcamera_ai_notification.yaml)
 
 حرکت دوربین هم به‌صورت حسگر دودویی شناسایی‌شده/آزاد و هم به‌صورت رویداد یک‌باره Motion برای هر تشخیص جدید در دسترس است. AI Detection یک رویداد یک‌باره است. برای `event.received` تعیین `options.event_type` الزامی است: `motion` برای حرکت یا نوع پشتیبانی‌شدهٔ هوش مصنوعی مانند `person`. بلوپرینت از `xsense_camera_event` با فیلتر موجودیت انتخاب‌شده استفاده می‌کند.
 
@@ -241,11 +241,11 @@ ____________________________________________________________
 
 از طرح تک کد ارائه شده برای اجرای اقدامات Home Assistant برای یک کد انتخاب شده استفاده کنید. می‌توانید به‌صورت اختیاری از دکمه حالت Home، Away یا Disarmed استفاده کنید که برای ارسال کد استفاده می‌شود، و به صورت اختیاری اتوماسیون را به یک شماره سریال صفحه‌کلید محدود کنید.
 
-[![طرح واردات](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FJarnsen%2Fha-xsense-component_test%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_action.yaml)
+[![طرح واردات](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_action.yaml)
 
 هنگامی که می خواهید یک اتوماسیون چندین کد صفحه کلید را به عملکردهای مختلف Home Assistant نگاشت کند، از طرح روتر استفاده کنید.
 
-[![وارد کردن نقشه روتر](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FJarnsen%2Fha-xsense-component_test%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_router.yaml)
+[![وارد کردن نقشه روتر](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_router.yaml)
 
 دکمه های حالت صفحه کلید به عنوان دکمه های ارسال عمل می کنند. اگر حالت انتخاب شده از قبل فعال است، X-Sense ممکن است رویداد جدیدی را منتشر نکند، بنابراین هنگام ارسال کد یکی از دکمه های حالت غیرفعال فعلی را انتخاب کنید.
 

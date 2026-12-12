@@ -63,7 +63,7 @@ ____________________________________________________________
   Πλοηγηθείτε στις ρυθμίσεις στον πίνακα HACS και προσθέστε αυτό το αποθετήριο ως προσαρμοσμένη πηγή.
 
 3. **Προσθέστε το αποθετήριο**:
-  Εισάγετε το URL του αποθετηρίου: `https://github.com/Jarnsen/ha-xsense-component_test`
+  Εισάγετε το URL του αποθετηρίου: `https://github.com/Wheemer/ha-xsense`
 
   ![HACS custom repository screen](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/48c23cf0-a212-4889-8d08-f995ff2fd5d7)
 
@@ -128,7 +128,7 @@ ____________________________________________________________
 <!-- xsense-cache-entry-ownership -->
 Η ιδιοκτησία των τοπικών εγγραφών παρακολουθείται ξεχωριστά για κάθε καταχώριση ενσωμάτωσης. Η εκκαθάριση μιας καταχώρισης διατηρεί τις εγγραφές που φυλάσσονται από άλλη καταχώριση. Τα υπάρχοντα στοιχεία ελέγχου της προσωρινής μνήμης παραμένουν αμετάβλητα.
 
-[![Εισαγωγή blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FJarnsen%2Fha-xsense-component_test%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fcamera_ai_notification.yaml)
+[![Εισαγωγή blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fcamera_ai_notification.yaml)
 
 Η κίνηση της κάμερας διατίθεται τόσο ως δυαδικός αισθητήρας Εντοπίστηκε/Ελεύθερο όσο και ως μεμονωμένο συμβάν Motion για κάθε νέα ανίχνευση. Το AI Detection είναι μεμονωμένο συμβάν. Στο `event.received`, το `options.event_type` είναι υποχρεωτικό: `motion` για κίνηση ή υποστηριζόμενος τύπος AI όπως `person`. Το blueprint χρησιμοποιεί `xsense_camera_event` με φίλτρο για την επιλεγμένη οντότητα.
 
@@ -156,11 +156,11 @@ ____________________________________________________________
 
 Χρησιμοποιήστε το προσχέδιο μονού κωδικού που περιλαμβάνεται για να εκτελέσετε ενέργειες Home Assistant για έναν επιλεγμένο κωδικό. Μπορείτε προαιρετικά να απαιτήσετε το κουμπί λειτουργίας Home, Away ή Disarmed που χρησιμοποιείται για την υποβολή του κώδικα και προαιρετικά να περιορίσετε τον αυτοματισμό σε έναν σειριακό αριθμό πληκτρολογίου.
 
-[![Εισαγωγή σχεδίου](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FJarnsen%2Fha-xsense-component_test%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_action.yaml)
+[![Εισαγωγή σχεδίου](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_action.yaml)
 
 Χρησιμοποιήστε το σχέδιο του δρομολογητή όταν θέλετε ένας αυτοματισμός να αντιστοιχίσει πολλούς κωδικούς πληκτρολογίου σε διαφορετικές ενέργειες Home Assistant.
 
-[![Εισαγωγή σχεδιαγράμματος δρομολογητή](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FJarnsen%2Fha-xsense-component_test%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_router.yaml)
+[![Εισαγωγή σχεδιαγράμματος δρομολογητή](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_router.yaml)
 
 Τα κουμπιά λειτουργίας πληκτρολογίου λειτουργούν ως κουμπιά υποβολής. Εάν η επιλεγμένη λειτουργία είναι ήδη ενεργή, το X-Sense ενδέχεται να μην δημοσιεύσει ένα νέο συμβάν, επομένως επιλέξτε ένα από τα κουμπιά λειτουργίας που είναι ανενεργά αυτήν τη στιγμή κατά την υποβολή ενός κωδικού.
 

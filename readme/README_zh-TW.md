@@ -50,7 +50,7 @@ ____________________________________________________________
   在 HACS 儀表板設定中，將此儲存庫新增為自訂來源。
 
 3. **新增儲存庫**：
-  輸入儲存庫 URL：`https://github.com/Jarnsen/ha-xsense-component_test`
+  輸入儲存庫 URL：`https://github.com/Wheemer/ha-xsense`
 
 4. **下載並安裝整合**：
   在 HACS 中找到此整合、下載並安裝。安裝後即可透過 Home Assistant 介面設定。
@@ -72,7 +72,7 @@ ____________________________________________________________
 
 ![X-Sense device sharing screen](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/9cc18693-5f37-49c5-a67d-22602fa7eef5)
 
-2. 在 HACS 中將 `https://github.com/Jarnsen/ha-xsense-component_test` 新增為自訂儲存庫。
+2. 在 HACS 中將 `https://github.com/Wheemer/ha-xsense` 新增為自訂儲存庫。
 
 ![HACS download screen](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/3220c686-f53f-4766-9523-e3272a6ff104)
 
@@ -127,7 +127,7 @@ ____________________________________________________________
 <!-- xsense-cache-entry-ownership -->
 本機錄影的歸屬依各個整合項目分別記錄。清理一個項目時，會保留由其他項目留存的錄影。現有快取控制功能維持不變。
 
-[![匯入 blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FJarnsen%2Fha-xsense-component_test%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fcamera_ai_notification.yaml)
+[![匯入 blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fcamera_ai_notification.yaml)
 
 攝影機 Motion 同時提供顯示目前已偵測/已清除狀態的二進位感測器，以及每次新偵測觸發一次的 Motion 事件。AI Detection 是一次性事件。`event.received` 必須設定 `options.event_type`：移動偵測使用 `motion`，AI 偵測使用 `person` 等支援的類型。附帶的藍圖使用 `xsense_camera_event`，並依所選實體篩選。
 
@@ -155,11 +155,11 @@ SKP0A 鍵盤不會發布每個單獨的按鍵。在使用 Home、Away 或 Disarm
 
 使用隨附的單代碼藍圖為選定的程式碼執行 Home Assistant 操作。您可以選擇要求使用 Home、Away 或 Disarmed 模式按鈕來提交程式碼，也可以選擇將自動化限制為一個鍵盤序號。
 
-[![導入藍圖](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FJarnsen%2Fha-xsense-component_test%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_action.yaml)
+[![導入藍圖](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_action.yaml)
 
 當您希望透過自動化將多個鍵盤代碼對應到不同的 Home Assistant 操作時，請使用路由器藍圖。
 
-[![導入路由器藍圖](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FJarnsen%2Fha-xsense-component_test%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_router.yaml)
+[![導入路由器藍圖](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_router.yaml)
 
 鍵盤模式按鈕可作為提交按鈕。如果所選模式已處於活動狀態，X-Sense 可能不會發布新事件，因此在提交程式碼時選擇目前非活動模式按鈕之一。
 
