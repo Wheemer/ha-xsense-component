@@ -602,7 +602,9 @@ async def test_retained_preparation_dropped_request_releases_token(
     )
     entered, finish = asyncio.Event(), asyncio.Event()
 
-    async def read_playlist(*args):
+    async def read_playlist(function, *args):
+        if function is not http._hls_playlist_for_response:
+            return await asyncio.to_thread(function, *args)
         entered.set()
         await finish.wait()
         return "#EXTM3U\n"
@@ -653,6 +655,8 @@ async def test_loaded_index_rebinds_old_root_and_hls_path(media, monkeypatch):
         media, "_recording_media_root", lambda *args: Path("/media/new")
     )
     await manager._async_load()
+    assert clip["media_root"] == "/media/old"
+    clip = manager._cache["cameras"][0]["clips"][0]
     assert clip["media_root"] == "/media/new"
     assert clip["cached_url"] == "/media/local/new/videos/A_1_2.mp4"
     assert clip["cached_thumbnail_url"] == "/media/local/new/thumbs/A_1_2.jpg"

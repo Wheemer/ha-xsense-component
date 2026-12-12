@@ -259,30 +259,10 @@ def test_xsense_mqtt_unsubscribes_only_after_last_subscriber_on_exact_filter():
 
 
 @pytest.mark.asyncio
-async def test_xsense_mqtt_omits_subscription_id_when_ha_signature_lacks_it(
+async def test_xsense_mqtt_subscription_uses_owned_implementation(
     monkeypatch,
 ):
-    created = []
-
-    class FakeSubscription:
-        def __init__(
-            self,
-            topic,
-            is_simple_match,
-            complex_matcher,
-            job,
-            qos=0,
-            encoding="utf-8",
-        ):
-            self.topic = topic
-            self.is_simple_match = is_simple_match
-            self.complex_matcher = complex_matcher
-            self.job = job
-            self.qos = qos
-            self.encoding = encoding
-            created.append(topic)
-
-    monkeypatch.setattr(xsense_mqtt, "Subscription", FakeSubscription)
+    assert xsense_mqtt.Subscription.__module__ == "custom_components.xsense.mqtt_support"
     client = _subscription_test_client()
 
     async def callback(msg):
@@ -290,7 +270,6 @@ async def test_xsense_mqtt_omits_subscription_id_when_ha_signature_lacks_it(
 
     await client.async_subscribe("x/sense/one", callback, 0)
 
-    assert created == ["x/sense/one"]
     assert client._subscription_id == 1
 
 

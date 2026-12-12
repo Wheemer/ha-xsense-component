@@ -5,7 +5,6 @@ import shutil
 import subprocess
 from pathlib import Path
 from types import SimpleNamespace
-from unittest.mock import AsyncMock
 
 import pytest
 
@@ -41,11 +40,9 @@ async def test_pending_includes_sync_hidden_clips(tmp_path, monkeypatch, sync, r
     monkeypatch.setattr(media, "_recording_media_root_from_value", lambda *_: tmp_path)
     monkeypatch.setattr(http, "_recording_media_sync_enabled", lambda *_: sync)
     monkeypatch.setattr(http, "_recording_cache_retained", lambda *_: retained)
-    monkeypatch.setattr(http, "async_recording_cache_suppressed", AsyncMock(return_value=suppressed))
+    monkeypatch.setattr(http, "_recording_cache_suppressed", lambda *_: suppressed)
     monkeypatch.setattr(http, "_hls_playback_fields_for_clip", lambda *_: {})
-    source = SimpleNamespace(_async_mp4_ready=AsyncMock(return_value=False),
-                             _async_hls_cache_playback_ready=AsyncMock(return_value=False),
-                             _async_path_ready=AsyncMock(return_value=False))
+    source = media.XSenseRecordingsMediaSource(hass)
     result = await http._async_build_panel_data_from_index(hass, source, index)
     assert result["stats"]["indexed_clips"] == 1
     assert result["stats"]["pending_clips"] == expected
