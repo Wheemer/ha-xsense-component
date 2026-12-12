@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 
-from homeassistant.helpers.entity import UNDEFINED
+from homeassistant.helpers.typing import UNDEFINED
 
 from custom_components.xsense import (
     binary_sensor,
@@ -33,6 +33,7 @@ DEVICE_CLASS_ONLY_SENSOR_KEYS = {"temperature", "humidity", "battery"}
 DEVICE_CLASS_ONLY_BINARY_SENSORS = {
     "gas_alarm_status": "gas",
     "co_alarm_status": "carbon_monoxide",
+    "smoke_alarm_status": "smoke",
 }
 ACTION_ERROR_FILES = (
     "alarm_control_panel.py",
