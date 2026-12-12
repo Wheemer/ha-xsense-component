@@ -1,5 +1,10 @@
 # Updating X-Sense
 
+## Minimum Home Assistant Version
+
+This fork requires Home Assistant Core 2026.4.0 or newer. Upgrade Home Assistant
+before installing this fork on an older Core version.
+
 ## Home Assistant 2026.7 and Older Builds
 
 If you are still using an old `v1.2.6.x` build, update to `v1.3.14` or newer before upgrading Home Assistant Core to 2026.7 or newer.
