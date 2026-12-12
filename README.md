@@ -66,6 +66,11 @@ If a language is missing, please let us know, and we will do our best to add it.
 
 Falls eine Sprache fehlt, lassen Sie es uns wissen, und wir bemühen uns, diese hinzuzufügen.
 
+## Support
+
+[![GitHub Sponsors](https://img.shields.io/badge/Sponsor-Wheemer-EA4AAA?style=flat-square&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/Wheemer)
+[![PayPal](https://img.shields.io/badge/PayPal-Donate-00457C?style=flat-square&logo=paypal&logoColor=white)](https://www.paypal.me/wheemer)
+
 ## Credits
 
 - [Theo Snel](https://github.com/theosnel) for the original Home Assistant integration and [python-xsense](https://github.com/theosnel/python-xsense) library that this project builds on.
