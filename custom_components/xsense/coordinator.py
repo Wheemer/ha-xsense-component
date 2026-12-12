@@ -341,6 +341,11 @@ class XSenseDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                     unsubscribe()
 
     async def async_set_paired_night_schedule(self, device, enabled, zone, schedule):
+        """Own the command and its confirmation subscription until completion."""
+        async with self._async_operation():
+            await self._async_set_paired_night_schedule(device, enabled, zone, schedule)
+
+    async def _async_set_paired_night_schedule(self, device, enabled, zone, schedule):
         """Wait for the same house, station, child, and request confirmation."""
         station = device.station
         house = station.house
@@ -400,6 +405,11 @@ class XSenseDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 unsubscribe()
 
     async def async_set_sbs0a_setting(self, station, key: str, value: int) -> None:
+        """Own the command and its confirmation subscription until completion."""
+        async with self._async_operation():
+            await self._async_set_sbs0a_setting(station, key, value)
+
+    async def _async_set_sbs0a_setting(self, station, key: str, value: int) -> None:
         """Require both config acceptance and the hub's own reported value."""
         allowed = {
             "voiceVol": range(101),

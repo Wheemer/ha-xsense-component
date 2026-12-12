@@ -20,7 +20,7 @@ Această integrare este instalată ca depozit HACS personalizat. Dacă actualiza
 
 Entity changes: [X-Sense Entity Changes](../ENTITY_CHANGES.md).
 ## Instalare
-În HACS adăugați depozitul personalizat `https://github.com/Jarnsen/ha-xsense-component_test`, descărcați integrarea, urmați instrucțiunile HACS pentru repornire, apoi configurați integrarea cu acel cont X-Sense.
+În HACS adăugați depozitul personalizat `https://github.com/Wheemer/ha-xsense`, descărcați integrarea, urmați instrucțiunile HACS pentru repornire, apoi configurați integrarea cu acel cont X-Sense.
 
 
 ## Configurare detaliată cu capturi de ecran
@@ -29,7 +29,7 @@ Entity changes: [X-Sense Entity Changes](../ENTITY_CHANGES.md).
 
 ![X-Sense device sharing screen](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/9cc18693-5f37-49c5-a67d-22602fa7eef5)
 
-2. În HACS, adăugați `https://github.com/Jarnsen/ha-xsense-component_test` ca depozit personalizat.
+2. În HACS, adăugați `https://github.com/Wheemer/ha-xsense` ca depozit personalizat.
 
 ![HACS download screen](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/3220c686-f53f-4766-9523-e3272a6ff104)
 
@@ -68,7 +68,7 @@ Când un eveniment Motion include metadate de redare X-Sense, integrarea pregăt
 <!-- xsense-cache-entry-ownership -->
 Proprietatea înregistrărilor locale este urmărită separat pentru fiecare intrare a integrării. Ștergerea memoriei cache pentru o intrare păstrează înregistrările reținute de altă intrare. Comenzile existente pentru memoria cache rămân neschimbate.
 
-[![Importă blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FJarnsen%2Fha-xsense-component_test%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fcamera_ai_notification.yaml)
+[![Importă blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fcamera_ai_notification.yaml)
 
 Mișcarea camerei este disponibilă atât ca senzor binar Detectat/Liber, cât și ca eveniment Motion unic pentru fiecare detecție nouă. AI Detection este un eveniment unic. Pentru `event.received`, `options.event_type` este obligatoriu: `motion` pentru mișcare sau un tip AI acceptat, precum `person`. Blueprint-ul folosește `xsense_camera_event`, filtrat după entitatea selectată.
 
@@ -96,11 +96,11 @@ Tastatura SKP0A nu publică fiecare apăsare de tastă individuală. Publică un
 
 Utilizați planul cu un singur cod inclus pentru a rula acțiuni Home Assistant pentru un cod selectat. Puteți solicita opțional butonul de mod Home, Away sau Disarmed utilizat pentru a trimite codul și, opțional, limitați automatizarea la un număr de serie al tastaturii.
 
-[![Import Blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FJarnsen%2Fha-xsense-component_test%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_action.yaml)
+[![Import Blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_action.yaml)
 
 Utilizați modelul routerului atunci când doriți ca o automatizare să mapeze mai multe coduri de tastatură la diferite acțiuni Home Assistant.
 
-[![Importați planul routerului](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FJarnsen%2Fha-xsense-component_test%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_router.yaml)
+[![Importați planul routerului](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_router.yaml)
 
 Butoanele modului tastaturii acționează ca butoane de trimitere. Dacă modul selectat este deja activ, este posibil ca X-Sense să nu publice un eveniment nou, așa că alegeți unul dintre butoanele modului momentan inactiv atunci când trimiteți un cod.
 

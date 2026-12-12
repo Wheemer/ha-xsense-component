@@ -5,7 +5,7 @@
 Please do not report security vulnerabilities in a public issue. Use GitHub's
 private vulnerability reporting form instead:
 
-https://github.com/Jarnsen/ha-xsense-component_test/security/advisories/new
+https://github.com/Wheemer/ha-xsense/security/advisories/new
 
 Include the affected version, reproduction steps, impact, and any relevant
 logs or proof of concept. We will acknowledge the report, investigate it, and

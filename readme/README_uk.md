@@ -20,7 +20,7 @@
 
 Entity changes: [X-Sense Entity Changes](../ENTITY_CHANGES.md).
 ## Встановлення
-У HACS додайте користувацький репозиторій `https://github.com/Jarnsen/ha-xsense-component_test`, завантажте інтеграцію, виконайте інструкції HACS щодо перезапуску й налаштуйте її з обліковим записом X-Sense для Home Assistant.
+У HACS додайте користувацький репозиторій `https://github.com/Wheemer/ha-xsense`, завантажте інтеграцію, виконайте інструкції HACS щодо перезапуску й налаштуйте її з обліковим записом X-Sense для Home Assistant.
 
 
 ## Детальне налаштування зі знімками екрана
@@ -29,7 +29,7 @@ Entity changes: [X-Sense Entity Changes](../ENTITY_CHANGES.md).
 
 ![X-Sense device sharing screen](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/9cc18693-5f37-49c5-a67d-22602fa7eef5)
 
-2. У HACS додайте `https://github.com/Jarnsen/ha-xsense-component_test` як власний репозиторій.
+2. У HACS додайте `https://github.com/Wheemer/ha-xsense` як власний репозиторій.
 
 ![HACS download screen](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/3220c686-f53f-4766-9523-e3272a6ff104)
 
@@ -201,7 +201,7 @@ ____________________________________________________________
 <!-- xsense-cache-entry-ownership -->
 Належність локальних записів відстежується окремо для кожного запису інтеграції. Очищення одного запису інтеграції зберігає відеозаписи, які утримує інший. Наявні елементи керування кешем залишаються без змін.
 
-[![Імпортувати blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FJarnsen%2Fha-xsense-component_test%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fcamera_ai_notification.yaml)
+[![Імпортувати blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fcamera_ai_notification.yaml)
 
 Рух камери доступний і як бінарний датчик Виявлено/Вільно, і як одноразова подія Motion для кожного нового виявлення. AI Detection — одноразова подія. Для `event.received` параметр `options.event_type` обов’язковий: `motion` для руху або підтримуваний тип ШІ, наприклад `person`. Blueprint використовує `xsense_camera_event` із фільтром за вибраною сутністю.
 
@@ -229,11 +229,11 @@ ____________________________________________________________
 
 Використовуйте схему одного коду, що входить у комплект, щоб запустити дії Home Assistant для одного вибраного коду. За бажанням ви можете вимагати кнопку режиму Home, Away або Disarmed, яка використовується для надсилання коду, і за бажанням обмежити автоматизацію одним серійним номером клавіатури.
 
-[![Імпорт Blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FJarnsen%2Fha-xsense-component_test%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_action.yaml)
+[![Імпорт Blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_action.yaml)
 
 Використовуйте схему маршрутизатора, якщо потрібно, щоб одна автоматизація зіставляла кілька кодів клавіатури з різними діями Home Assistant.
 
-[![Імпорт маршрутизатора](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FJarnsen%2Fha-xsense-component_test%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_router.yaml)
+[![Імпорт маршрутизатора](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_router.yaml)
 
 Кнопки режиму клавіатури діють як кнопки надсилання. Якщо вибраний режим уже активний, X-Sense може не опублікувати нову подію, тому виберіть одну з кнопок неактивного режиму під час надсилання коду.
 

@@ -20,7 +20,7 @@ Ez az integráció egyéni HACS-tárolóként települ. Ha a frissítés nem jel
 
 Entity changes: [X-Sense Entity Changes](../ENTITY_CHANGES.md).
 ## Telepítés
-A HACS-ben adja hozzá egyéni tárolóként a `https://github.com/Jarnsen/ha-xsense-component_test` címet, töltse le az integrációt, kövesse a HACS újraindítási utasítását, majd állítsa be a Home Assistant célú X-Sense fiókkal.
+A HACS-ben adja hozzá egyéni tárolóként a `https://github.com/Wheemer/ha-xsense` címet, töltse le az integrációt, kövesse a HACS újraindítási utasítását, majd állítsa be a Home Assistant célú X-Sense fiókkal.
 
 
 ## Részletes beállítás képernyőképekkel
@@ -29,7 +29,7 @@ A HACS-ben adja hozzá egyéni tárolóként a `https://github.com/Jarnsen/ha-xs
 
 ![X-Sense device sharing screen](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/9cc18693-5f37-49c5-a67d-22602fa7eef5)
 
-2. A HACS-ban add hozzá egyéni tárolóként: `https://github.com/Jarnsen/ha-xsense-component_test`.
+2. A HACS-ban add hozzá egyéni tárolóként: `https://github.com/Wheemer/ha-xsense`.
 
 ![HACS download screen](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/3220c686-f53f-4766-9523-e3272a6ff104)
 
@@ -68,7 +68,7 @@ A fényképezőgép SD-kártyájára készült felvételek a X-Sense Recordings-
 <!-- xsense-cache-entry-ownership -->
 A helyi felvételek tulajdonosa integrációs bejegyzésenként van nyilvántartva. Egy bejegyzés gyorsítótárának törlése megőrzi a másik bejegyzés által megtartott felvételeket. A meglévő gyorsítótár-kezelő vezérlők változatlanok maradnak.
 
-[![Blueprint importálása](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FJarnsen%2Fha-xsense-component_test%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fcamera_ai_notification.yaml)
+[![Blueprint importálása](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fcamera_ai_notification.yaml)
 
 A kamera mozgása Elérzékelve/Szabad bináris érzékelőként és minden új észleléshez egyszeri Motion eseményként is elérhető. Az AI Detection egyszeri esemény. Az `event.received` esetén az `options.event_type` kötelező: mozgáshoz `motion`, vagy támogatott AI-típus, például `person`. A blueprint az `xsense_camera_event` eseményt használja, a kiválasztott entitásra szűrve.
 
@@ -96,11 +96,11 @@ A SKP0A billentyűzet nem tesz közzé minden egyes gombnyomást. Egy érvényes
 
 Használja a mellékelt egykódos tervrajzot a Home Assistant műveletek futtatásához egy kiválasztott kódhoz. Opcionálisan megkövetelheti a Home, Away vagy Disarmed mód gombot a kód elküldéséhez, és opcionálisan korlátozhatja az automatizálást egy billentyűzet sorozatszámra.
 
-[![Tervrajz importálása](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FJarnsen%2Fha-xsense-component_test%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_action.yaml)
+[![Tervrajz importálása](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_action.yaml)
 
 Használja az útválasztó tervrajzát, ha azt szeretné, hogy egy automatika több billentyűzetkódot is leképezhessen a különböző Home Assistant műveletekre.
 
-[![Az útválasztó tervrajz importálása](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FJarnsen%2Fha-xsense-component_test%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_router.yaml)
+[![Az útválasztó tervrajz importálása](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_router.yaml)
 
 A billentyűzet mód gombjai küldés gombként működnek. Ha a kiválasztott mód már aktív, akkor előfordulhat, hogy a X-Sense nem tesz közzé új eseményt, ezért kód elküldésekor válassza az aktuálisan inaktív mód gombok egyikét.
 

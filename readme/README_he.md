@@ -22,7 +22,7 @@
 
 Entity changes: [X-Sense Entity Changes](../ENTITY_CHANGES.md).
 ## התקנה
-ב-HACS הוסיפו מאגר מותאם אישית `https://github.com/Jarnsen/ha-xsense-component_test`, הורידו את האינטגרציה, פעלו לפי הוראות ההפעלה מחדש של HACS והגדירו אותה עם חשבון X-Sense הייעודי ל-Home Assistant.
+ב-HACS הוסיפו מאגר מותאם אישית `https://github.com/Wheemer/ha-xsense`, הורידו את האינטגרציה, פעלו לפי הוראות ההפעלה מחדש של HACS והגדירו אותה עם חשבון X-Sense הייעודי ל-Home Assistant.
 
 
 ## הגדרה מפורטת עם צילומי מסך
@@ -31,7 +31,7 @@ Entity changes: [X-Sense Entity Changes](../ENTITY_CHANGES.md).
 
 ![X-Sense device sharing screen](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/9cc18693-5f37-49c5-a67d-22602fa7eef5)
 
-2. הוסיפו ב-HACS את `https://github.com/Jarnsen/ha-xsense-component_test` כמאגר מותאם אישית.
+2. הוסיפו ב-HACS את `https://github.com/Wheemer/ha-xsense` כמאגר מותאם אישית.
 
 ![HACS download screen](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/3220c686-f53f-4766-9523-e3272a6ff104)
 
@@ -204,7 +204,7 @@ ____________________________________________________________
 <!-- xsense-cache-entry-ownership -->
 הבעלות על הקלטות מקומיות נרשמת בנפרד לכל רשומת אינטגרציה. ניקוי רשומה אחת שומר על הקלטות שנשמרות בידי רשומה אחרת. פקדי המטמון הקיימים נשארים ללא שינוי.
 
-[![ייבוא blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FJarnsen%2Fha-xsense-component_test%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fcamera_ai_notification.yaml)
+[![ייבוא blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fcamera_ai_notification.yaml)
 
 תנועת המצלמה זמינה גם כחיישן בינארי זוהה/פנוי וגם כאירוע Motion חד-פעמי לכל זיהוי חדש. AI Detection הוא אירוע חד-פעמי. ב־`event.received` חובה להגדיר `options.event_type`: ‏`motion` לתנועה או סוג AI נתמך כגון `person`. ה־blueprint משתמש ב־`xsense_camera_event` ומסנן לפי הישות שנבחרה.
 
@@ -232,11 +232,11 @@ ____________________________________________________________
 
 השתמש בתוכנית הכלול של קוד יחיד כדי להפעיל פעולות Home Assistant עבור קוד אחד נבחר. ניתן לדרוש באופן אופציונלי את לחצן המצב Home, Away או Disarmed המשמש לשליחת הקוד, ולחלופין להגביל את האוטומציה למספר סידורי אחד של לוח המקשים.
 
-[![ייבוא שרטוט](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FJarnsen%2Fha-xsense-component_test%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_action.yaml)
+[![ייבוא שרטוט](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_action.yaml)
 
 השתמש בתוכנית הנתב כאשר אתה רוצה אוטומציה אחת למיפוי מספר קודי לוח מקשים לפעולות Home Assistant שונות.
 
-[![ייבוא תוכנית נתב](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FJarnsen%2Fha-xsense-component_test%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_router.yaml)
+[![ייבוא תוכנית נתב](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_router.yaml)
 
 לחצני מצב לוח המקשים פועלים כלחצני הגשה. אם המצב שנבחר כבר פעיל, ייתכן ש-X-Sense לא יפרסם אירוע חדש, אז בחר באחד מכפתורי המצב הלא פעיל כרגע בעת שליחת קוד.
 

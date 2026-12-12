@@ -50,7 +50,7 @@ ____________________________________________________________
   ในหน้า การตั้งค่าของ HACS ให้เพิ่ม repository นี้เป็น แหล่งที่กำหนดเอง
 
 3. **เพิ่ม repository**:
-  ใส่ URL: `https://github.com/Jarnsen/ha-xsense-component_test`
+  ใส่ URL: `https://github.com/Wheemer/ha-xsense`
 
 4. **ดาวน์โหลดและติดตั้ง integration**:
   ค้นหา integration ใน HACS ดาวน์โหลดและติดตั้ง จากนั้นตั้งค่าผ่านหน้า Home Assistant
@@ -72,7 +72,7 @@ ____________________________________________________________
 
 ![X-Sense device sharing screen](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/9cc18693-5f37-49c5-a67d-22602fa7eef5)
 
-2. เพิ่ม `https://github.com/Jarnsen/ha-xsense-component_test` เป็น custom repository ใน HACS
+2. เพิ่ม `https://github.com/Wheemer/ha-xsense` เป็น custom repository ใน HACS
 
 ![HACS download screen](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/3220c686-f53f-4766-9523-e3272a6ff104)
 
@@ -127,7 +127,7 @@ ____________________________________________________________
 <!-- xsense-cache-entry-ownership -->
 ระบบติดตามความเป็นเจ้าของสื่อบันทึกในเครื่องแยกตามแต่ละรายการการผสานการทำงาน การล้างรายการหนึ่งจะไม่ลบสื่อบันทึกที่อีกรายการเก็บไว้ ตัวควบคุมแคชที่มีอยู่ยังคงเดิม
 
-[![นำเข้า blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FJarnsen%2Fha-xsense-component_test%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fcamera_ai_notification.yaml)
+[![นำเข้า blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fcamera_ai_notification.yaml)
 
 การเคลื่อนไหวของกล้องมีทั้งเซ็นเซอร์ไบนารี ตรวจพบ/ว่าง สำหรับสถานะปัจจุบัน และเหตุการณ์ Motion หนึ่งครั้งสำหรับการตรวจพบใหม่แต่ละครั้ง ส่วน AI Detection เป็นเหตุการณ์ครั้งเดียว สำหรับ `event.received` ต้องระบุ `options.event_type`: ใช้ `motion` สำหรับการเคลื่อนไหว หรือประเภท AI ที่รองรับ เช่น `person` ส่วน blueprint ใช้ `xsense_camera_event` และกรองตามเอนทิตีที่เลือก
 
@@ -155,11 +155,11 @@ ____________________________________________________________
 
 ใช้พิมพ์เขียวรหัสเดียวที่ให้มาเพื่อรันการดำเนินการ Home Assistant สำหรับรหัสที่เลือกหนึ่งรหัส คุณสามารถเลือกกำหนดให้ใช้ปุ่มโหมด Home, Away หรือ Disarmed ที่ใช้ในการส่งโค้ด และอาจจำกัดการทำงานอัตโนมัติไว้ที่หมายเลขซีเรียลของแผงปุ่มกดเพียงหมายเลขเดียวก็ได้
 
-[![นำเข้าพิมพ์เขียว](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FJarnsen%2Fha-xsense-component_test%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_action.yaml)
+[![นำเข้าพิมพ์เขียว](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_action.yaml)
 
 ใช้พิมพ์เขียวของเราเตอร์เมื่อคุณต้องการให้ระบบอัตโนมัติหนึ่งเครื่องแมปรหัสปุ่มกดหลายรหัสกับการดำเนินการต่างๆ ของ Home Assistant
 
-[![นำเข้าพิมพ์เขียวเราเตอร์](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FJarnsen%2Fha-xsense-component_test%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_router.yaml)
+[![นำเข้าพิมพ์เขียวเราเตอร์](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_router.yaml)
 
 ปุ่มโหมดปุ่มกดทำหน้าที่เป็นปุ่มส่ง หากโหมดที่เลือกเปิดใช้งานอยู่ X-Sense อาจไม่เผยแพร่กิจกรรมใหม่ ดังนั้นให้เลือกปุ่มโหมดที่ไม่ใช้งานปุ่มใดปุ่มหนึ่งในขณะส่งรหัส
 

@@ -69,7 +69,7 @@ ____________________________________________________________
   انتقل إلى الإعدادات في لوحة HACS وأضف هذا المستودع كمصدر مخصص.
 
 3. **أضف المستودع**:
-  أدخل عنوان URL للمستودع: `https://github.com/Jarnsen/ha-xsense-component_test`
+  أدخل عنوان URL للمستودع: `https://github.com/Wheemer/ha-xsense`
 
   ![HACS custom repository screen](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/48c23cf0-a212-4889-8d08-f995ff2fd5d7)
 
@@ -224,7 +224,7 @@ ____________________________________________________________
 <!-- xsense-cache-entry-ownership -->
 تُتتبّع ملكية التسجيلات المحلية لكل إدخال تكامل على حدة. يحافظ مسح تسجيلات إدخال واحد على التسجيلات التي يحتفظ بها إدخال آخر. تبقى أدوات التحكم الحالية بذاكرة التخزين المؤقت دون تغيير.
 
-[![استيراد blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FJarnsen%2Fha-xsense-component_test%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fcamera_ai_notification.yaml)
+[![استيراد blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fcamera_ai_notification.yaml)
 
 تتوفر حركة الكاميرا كمستشعر ثنائي مكتشف/خالي، وكذلك كحدث Motion لمرة واحدة لكل اكتشاف جديد. AI Detection حدث لمرة واحدة. يتطلب `event.received` تحديد `options.event_type`: استخدم `motion` للحركة أو نوع ذكاء اصطناعي مدعوم مثل `person`. يستخدم المخطط `xsense_camera_event` مع التصفية حسب الكيان المحدد.
 
@@ -252,11 +252,11 @@ ____________________________________________________________
 
 استخدم مخطط الكود المفرد المضمن لتشغيل إجراءات Home Assistant لرمز واحد محدد. يمكنك اختياريًا طلب استخدام زر الوضع Home أو Away أو Disarmed لإرسال الرمز، واختياريًا تحديد الأتمتة برقم تسلسلي واحد للوحة المفاتيح.
 
-[![استيراد المخطط](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FJarnsen%2Fha-xsense-component_test%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_action.yaml)
+[![استيراد المخطط](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_action.yaml)
 
 استخدم مخطط جهاز التوجيه عندما تريد أن تقوم إحدى الأتمتة بتعيين العديد من رموز لوحة المفاتيح لإجراءات Home Assistant المختلفة.
 
-[![استيراد مخطط جهاز التوجيه](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FJarnsen%2Fha-xsense-component_test%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_router.yaml)
+[![استيراد مخطط جهاز التوجيه](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_router.yaml)
 
 تعمل أزرار وضع لوحة المفاتيح كأزرار إرسال. إذا كان الوضع المحدد نشطًا بالفعل، فقد لا ينشر X-Sense حدثًا جديدًا، لذا اختر أحد أزرار الوضع غير النشط حاليًا عند إرسال الرمز.
 

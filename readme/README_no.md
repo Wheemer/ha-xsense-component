@@ -20,7 +20,7 @@ Denne integrasjonen installeres som et tilpasset HACS-repository. Hvis oppdateri
 
 Entity changes: [X-Sense Entity Changes](../ENTITY_CHANGES.md).
 ## Installasjon
-Legg til `https://github.com/Jarnsen/ha-xsense-component_test` som egendefinert repository i HACS, last ned integrasjonen, følg HACS-instruksjonene for omstart og konfigurer den med X-Sense-kontoen for Home Assistant.
+Legg til `https://github.com/Wheemer/ha-xsense` som egendefinert repository i HACS, last ned integrasjonen, følg HACS-instruksjonene for omstart og konfigurer den med X-Sense-kontoen for Home Assistant.
 
 
 ## Detaljert oppsett med skjermbilder
@@ -29,7 +29,7 @@ Legg til `https://github.com/Jarnsen/ha-xsense-component_test` som egendefinert 
 
 ![X-Sense device sharing screen](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/9cc18693-5f37-49c5-a67d-22602fa7eef5)
 
-2. Legg til `https://github.com/Jarnsen/ha-xsense-component_test` som et egendefinert repository i HACS.
+2. Legg til `https://github.com/Wheemer/ha-xsense` som et egendefinert repository i HACS.
 
 ![HACS download screen](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/3220c686-f53f-4766-9523-e3272a6ff104)
 
@@ -68,7 +68,7 @@ Kamera SD-kortopptak vises i X-Sense Recordings. Bare avspilling er standard lag
 <!-- xsense-cache-entry-ownership -->
 Eierskap til lokale opptak spores per integrasjonsoppføring. Når hurtigbufferen for én oppføring tømmes, bevares opptak som beholdes av en annen oppføring. De eksisterende hurtigbufferkontrollene er uendret.
 
-[![Importer blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FJarnsen%2Fha-xsense-component_test%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fcamera_ai_notification.yaml)
+[![Importer blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fcamera_ai_notification.yaml)
 
 Kamerabevegelse er tilgjengelig både som en Detektert/Klar-binærsensor og som en Motion-engangshendelse for hver nye deteksjon. AI Detection er en engangshendelse. For `event.received` er `options.event_type` påkrevd: `motion` for bevegelse eller en støttet AI-type som `person`. Blueprinten bruker `xsense_camera_event` og filtrerer på valgt entitet.
 
@@ -96,11 +96,11 @@ SKP0A-tastaturet publiserer ikke hvert enkelt tastetrykk. Den publiserer en tast
 
 Bruk den medfølgende enkeltkode-planen for å kjøre Home Assistant-handlinger for én valgt kode. Du kan valgfritt kreve at modusknappen Home, Away eller Disarmed brukes for å sende inn koden, og eventuelt begrense automatiseringen til ett serienummer på tastaturet.
 
-[![Importer blåkopi](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FJarnsen%2Fha-xsense-component_test%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_action.yaml)
+[![Importer blåkopi](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_action.yaml)
 
 Bruk ruterplanen når du vil ha én automatisering for å kartlegge flere tastaturkoder til forskjellige Home Assistant-handlinger.
 
-[![Importer ruterplan](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FJarnsen%2Fha-xsense-component_test%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_router.yaml)
+[![Importer ruterplan](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_router.yaml)
 
 Tastaturmodusknappene fungerer som sendeknapper. Hvis den valgte modusen allerede er aktiv, kan det hende at X-Sense ikke publiserer en ny hendelse, så velg en av de for øyeblikket inaktive modusknappene når du sender inn en kode.
 

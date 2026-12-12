@@ -50,7 +50,7 @@ ____________________________________________________________
   HACS 대시보드의 설정에서 저장소를 사용자 지정 소스로 추가합니다.
 
 3. **저장소 추가**:
-  저장소 URL `https://github.com/Jarnsen/ha-xsense-component_test` 를 입력합니다.
+  저장소 URL `https://github.com/Wheemer/ha-xsense` 를 입력합니다.
 
 4. **통합 다운로드 및 설치**:
   HACS에서 통합을 찾아 다운로드하고 설치합니다. 설치 후 Home Assistant UI에서 설정할 수 있습니다.
@@ -72,7 +72,7 @@ ____________________________________________________________
 
 ![X-Sense device sharing screen](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/9cc18693-5f37-49c5-a67d-22602fa7eef5)
 
-2. HACS에서 `https://github.com/Jarnsen/ha-xsense-component_test`를 사용자 지정 저장소로 추가하세요.
+2. HACS에서 `https://github.com/Wheemer/ha-xsense`를 사용자 지정 저장소로 추가하세요.
 
 ![HACS download screen](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/3220c686-f53f-4766-9523-e3272a6ff104)
 
@@ -214,7 +214,7 @@ Motion 이벤트에 X-Sense 재생 메타데이터가 포함된 경우 통합은
 <!-- xsense-cache-entry-ownership -->
 로컬 녹화의 소유 관계는 통합 구성 항목별로 관리됩니다. 한 항목의 캐시를 지워도 다른 항목이 보관 중인 녹화는 유지됩니다. 기존 캐시 제어 기능은 변경되지 않습니다.
 
-[![blueprint 가져오기](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FJarnsen%2Fha-xsense-component_test%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fcamera_ai_notification.yaml)
+[![blueprint 가져오기](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fcamera_ai_notification.yaml)
 
 카메라 Motion은 현재 감지됨/해제 상태를 보여 주는 이진 센서와 새 감지마다 한 번 발생하는 Motion 이벤트로 모두 제공됩니다. AI Detection은 일회성 이벤트입니다. `event.received`에는 `options.event_type`이 필수입니다. 움직임에는 `motion`, AI 감지에는 `person` 등 지원되는 유형을 지정하세요. 블루프린트는 `xsense_camera_event`를 사용하고 선택한 엔티티로 필터링합니다.
 
@@ -242,11 +242,11 @@ SKP0A 키패드는 모든 개별 키 누름을 공개하지 않습니다. 유효
 
 포함된 단일 코드 청사진을 사용하여 선택한 코드 하나에 대해 Home Assistant 작업을 실행하세요. 선택적으로 코드를 제출하는 데 사용되는 Home, Away 또는 Disarmed 모드 버튼을 요구할 수 있으며 선택적으로 자동화를 하나의 키패드 일련 번호로 제한할 수 있습니다.
 
-[![청사진 가져오기](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FJarnsen%2Fha-xsense-component_test%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_action.yaml)
+[![청사진 가져오기](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_action.yaml)
 
 하나의 자동화로 여러 키패드 코드를 다른 Home Assistant 작업에 매핑하려면 라우터 청사진을 사용하세요.
 
-[![라우터 블루프린트 가져오기](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FJarnsen%2Fha-xsense-component_test%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_router.yaml)
+[![라우터 블루프린트 가져오기](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_router.yaml)
 
 키패드 모드 버튼은 제출 버튼 역할을 합니다. 선택한 모드가 이미 활성화된 경우 X-Sense는 새 이벤트를 게시하지 않을 수 있으므로 코드를 제출할 때 현재 비활성 모드 버튼 중 하나를 선택하세요.
 

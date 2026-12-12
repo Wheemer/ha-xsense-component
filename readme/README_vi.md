@@ -50,7 +50,7 @@ ____________________________________________________________
   Trong cài đặt HACS, thêm repository này làm nguồn tùy chỉnh.
 
 3. **Thêm repository**:
-  Nhập URL repository: `https://github.com/Jarnsen/ha-xsense-component_test`
+  Nhập URL repository: `https://github.com/Wheemer/ha-xsense`
 
 4. **Tải xuống và cài đặt tích hợp**:
   Tìm tích hợp trong HACS, tải xuống và cài đặt. Sau khi cài đặt, cấu hình được thực hiện trong giao diện Home Assistant.
@@ -72,7 +72,7 @@ Sau khi cài đặt và cấu hình thành công, tích hợp sẽ hiển thị 
 
 ![X-Sense device sharing screen](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/9cc18693-5f37-49c5-a67d-22602fa7eef5)
 
-2. Trong HACS, thêm `https://github.com/Jarnsen/ha-xsense-component_test` làm kho tùy chỉnh.
+2. Trong HACS, thêm `https://github.com/Wheemer/ha-xsense` làm kho tùy chỉnh.
 
 ![HACS download screen](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/3220c686-f53f-4766-9523-e3272a6ff104)
 
@@ -126,7 +126,7 @@ Bản ghi thẻ SD của máy ảnh xuất hiện trong X-Sense Recordings. Ch�
 <!-- xsense-cache-entry-ownership -->
 Quyền sở hữu bản ghi cục bộ được theo dõi riêng cho từng mục tích hợp. Xóa bộ nhớ đệm của một mục vẫn giữ lại các bản ghi do mục khác lưu giữ. Các điều khiển bộ nhớ đệm hiện có không thay đổi.
 
-[![Nhập blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FJarnsen%2Fha-xsense-component_test%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fcamera_ai_notification.yaml)
+[![Nhập blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fcamera_ai_notification.yaml)
 
 Chuyển động của camera có cả cảm biến nhị phân Đã phát hiện/Không phát hiện và sự kiện Motion một lần cho mỗi lần phát hiện mới. AI Detection là sự kiện một lần. Với `event.received`, `options.event_type` là bắt buộc: `motion` cho chuyển động hoặc loại AI được hỗ trợ như `person`. Blueprint dùng `xsense_camera_event` và lọc theo thực thể đã chọn.
 
@@ -154,11 +154,11 @@ Bàn phím SKP0A không xuất bản từng lần nhấn phím riêng lẻ. Nó 
 
 Sử dụng bản thiết kế mã đơn đi kèm để chạy các hành động Home Assistant cho một mã đã chọn. Bạn có thể tùy ý yêu cầu nút chế độ Home, Away hoặc Disarmed được sử dụng để gửi mã và tùy ý giới hạn tự động hóa ở một số sê-ri bàn phím.
 
-[![Nhập bản thiết kế](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FJarnsen%2Fha-xsense-component_test%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_action.yaml)
+[![Nhập bản thiết kế](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_action.yaml)
 
 Sử dụng bản thiết kế bộ định tuyến khi bạn muốn một công cụ tự động hóa ánh xạ một số mã bàn phím tới các hành động Home Assistant khác nhau.
 
-[![Nhập bản thiết kế bộ định tuyến](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FJarnsen%2Fha-xsense-component_test%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_router.yaml)
+[![Nhập bản thiết kế bộ định tuyến](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_router.yaml)
 
 Các nút chế độ bàn phím hoạt động như các nút gửi. Nếu chế độ đã chọn đã hoạt động, X-Sense có thể không xuất bản sự kiện mới, vì vậy hãy chọn một trong các nút chế độ hiện không hoạt động khi gửi mã.
 

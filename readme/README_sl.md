@@ -20,7 +20,7 @@ Ta integracija se namesti kot prilagojen HACS repozitorij. Če se posodobitev ne
 
 Entity changes: [X-Sense Entity Changes](../ENTITY_CHANGES.md).
 ## Namestitev
-V HACS dodajte repozitorij po meri `https://github.com/Jarnsen/ha-xsense-component_test`, prenesite integracijo, sledite navodilom HACS za ponovni zagon in jo nato nastavite z računom X-Sense za Home Assistant.
+V HACS dodajte repozitorij po meri `https://github.com/Wheemer/ha-xsense`, prenesite integracijo, sledite navodilom HACS za ponovni zagon in jo nato nastavite z računom X-Sense za Home Assistant.
 
 
 ## Podrobna nastavitev s posnetki zaslona
@@ -29,7 +29,7 @@ V HACS dodajte repozitorij po meri `https://github.com/Jarnsen/ha-xsense-compone
 
 ![X-Sense device sharing screen](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/9cc18693-5f37-49c5-a67d-22602fa7eef5)
 
-2. V HACS dodajte `https://github.com/Jarnsen/ha-xsense-component_test` kot repozitorij po meri.
+2. V HACS dodajte `https://github.com/Wheemer/ha-xsense` kot repozitorij po meri.
 
 ![HACS download screen](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/3220c686-f53f-4766-9523-e3272a6ff104)
 
@@ -201,7 +201,7 @@ Posnetki s kartice SD fotoaparata se prikažejo v X-Sense Recordings. Samo predv
 <!-- xsense-cache-entry-ownership -->
 Lastništvo lokalnih posnetkov se spremlja za vsak vnos integracije posebej. Čiščenje enega vnosa ohrani posnetke, ki jih hrani drug vnos. Obstoječe možnosti upravljanja predpomnilnika ostajajo nespremenjene.
 
-[![Uvozi blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FJarnsen%2Fha-xsense-component_test%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fcamera_ai_notification.yaml)
+[![Uvozi blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fcamera_ai_notification.yaml)
 
 Gibanje kamere je na voljo kot binarni senzor Zaznano/Prosto in kot enkratni dogodek Motion za vsako novo zaznavo. AI Detection je enkratni dogodek. Pri `event.received` je `options.event_type` obvezen: `motion` za gibanje ali podprta vrsta AI, kot je `person`. Blueprint uporablja `xsense_camera_event` in filtrira po izbrani entiteti.
 
@@ -229,11 +229,11 @@ Tipkovnica SKP0A ne objavi vsakega posameznega pritiska na tipko. Objavi dogodek
 
 Uporabite priloženi načrt z eno kodo za izvajanje dejanj Home Assistant za eno izbrano kodo. Po želji lahko zahtevate gumb načina Home, Away ali Disarmed, ki se uporablja za oddajo kode, in po želji omejite avtomatizacijo na eno serijsko številko tipkovnice.
 
-[![Uvozi načrt](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FJarnsen%2Fha-xsense-component_test%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_action.yaml)
+[![Uvozi načrt](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_action.yaml)
 
 Uporabite načrt usmerjevalnika, če želite, da ena avtomatizacija preslika več kod tipkovnice v različna dejanja Home Assistant.
 
-[![Uvozi načrt usmerjevalnika](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FJarnsen%2Fha-xsense-component_test%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_router.yaml)
+[![Uvozi načrt usmerjevalnika](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_router.yaml)
 
 Gumbi načina tipkovnice delujejo kot gumbi za pošiljanje. Če je izbrani način že aktiven, X-Sense morda ne bo objavil novega dogodka, zato pri oddaji kode izberite enega od gumbov trenutno neaktivnega načina.
 

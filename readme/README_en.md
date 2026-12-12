@@ -66,7 +66,7 @@ ____________________________________________________________
   Navigate to settings in the HACS dashboard and add the repository as a custom source.
 
 3. **Add the repository**:
-  Enter the repository URL: `https://github.com/Jarnsen/ha-xsense-component_test`
+  Enter the repository URL: `https://github.com/Wheemer/ha-xsense`
 
   ![HACS custom repository screen](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/48c23cf0-a212-4889-8d08-f995ff2fd5d7)
 
@@ -137,7 +137,7 @@ Camera SD-card recordings appear in X-Sense Recordings. Playback only is the def
 <!-- xsense-cache-entry-ownership -->
 Local recording ownership is tracked per integration entry. Clearing one entry preserves recordings retained by another entry. Existing cache controls remain unchanged.
 
-[![Import Blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FJarnsen%2Fha-xsense-component_test%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fcamera_ai_notification.yaml)
+[![Import Blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fcamera_ai_notification.yaml)
 
 Camera Motion is available both as a Detected/Clear binary sensor and as a one-time Motion event for each new detection. AI Detection is a one-time event. Motion events can include APK record playback metadata when X-Sense reports it; the integration prepares that metadata for proxied or retained playback before emitting the notification-ready event. The event data includes `recording_url`, `recording_media_url` when playback is ready, `snapshot_url`, and the full `playback` block. This is separate from AI Detection and does not require the AI service to be available. The blueprint exposes `xsense_event_type`, `xsense_recording_url`, `xsense_recording_media_url`, and `xsense_snapshot_url` for custom actions. For manual automations using `event.received`, `options.event_type` is required: use `motion` for Motion, or supported AI types such as `person`. The included blueprint uses the `xsense_camera_event` event bus, filtered by the selected entity, and works on the integration's minimum supported Home Assistant version.
 
@@ -149,11 +149,11 @@ The SKP0A keypad does not publish every individual key press. It publishes a key
 
 Use the included single-code blueprint to run Home Assistant actions for one selected code. You can optionally require the Home, Away, or Disarmed mode button used to submit the code, and optionally limit the automation to one keypad serial number.
 
-[![Import Blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FJarnsen%2Fha-xsense-component_test%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_action.yaml)
+[![Import Blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_action.yaml)
 
 Use the router blueprint when you want one automation to map several keypad codes to different Home Assistant actions.
 
-[![Import Router Blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FJarnsen%2Fha-xsense-component_test%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_router.yaml)
+[![Import Router Blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_router.yaml)
 
 The keypad mode buttons act as submit buttons. If the selected mode is already active, X-Sense may not publish a new event, so choose one of the currently inactive mode buttons when submitting a code.
 

@@ -63,7 +63,7 @@ ____________________________________________________________
   HACS kontrol panelinde ayarlara gidin ve bu depoyu özel kaynak olarak ekleyin.
 
 3. **Depoyu ekleyin**:
-  Depo URL'sini girin: `https://github.com/Jarnsen/ha-xsense-component_test`
+  Depo URL'sini girin: `https://github.com/Wheemer/ha-xsense`
 
   ![HACS custom repository screen](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/48c23cf0-a212-4889-8d08-f995ff2fd5d7)
 
@@ -215,7 +215,7 @@ Kamera SD kart kayıtları X-Sense Recordings'de görünür. Yalnızca oynatma v
 <!-- xsense-cache-entry-ownership -->
 Yerel kayıtların sahipliği her entegrasyon girdisi için ayrı izlenir. Bir girdinin önbelleğini temizlemek, başka bir girdinin sakladığı kayıtları korur. Mevcut önbellek kontrolleri değişmez.
 
-[![Blueprint’i içe aktar](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FJarnsen%2Fha-xsense-component_test%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fcamera_ai_notification.yaml)
+[![Blueprint’i içe aktar](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fcamera_ai_notification.yaml)
 
 Kamera hareketi hem Algılandı/Boş ikili sensörü hem de her yeni algılama için tek seferlik Motion olayı olarak sunulur. AI Detection tek seferlik bir olaydır. `event.received` için `options.event_type` zorunludur: hareket için `motion` veya `person` gibi desteklenen bir AI türü. Blueprint, seçilen varlığa göre filtrelenen `xsense_camera_event` olayını kullanır.
 
@@ -243,11 +243,11 @@ SKP0A tuş takımı her tuş basışını yayınlamaz. Uygulama tarafından olu�
 
 Seçilen bir kod için Home Assistant eylemlerini çalıştırmak üzere dahil edilen tek kodlu planı kullanın. Kodu göndermek için isteğe bağlı olarak Home, Away veya Disarmed mod düğmesinin kullanılmasını gerektirebilir ve isteğe bağlı olarak otomasyonu bir tuş takımı seri numarasıyla sınırlandırabilirsiniz.
 
-[![Planı İçe Aktar](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FJarnsen%2Fha-xsense-component_test%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_action.yaml)
+[![Planı İçe Aktar](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_action.yaml)
 
 Bir otomasyonun birden fazla tuş takımı kodunu farklı Home Assistant eylemleriyle eşlemesini istediğinizde yönlendirici planını kullanın.
 
-[![Yönlendirici Planını İçe Aktar](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FJarnsen%2Fha-xsense-component_test%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_router.yaml)
+[![Yönlendirici Planını İçe Aktar](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_router.yaml)
 
 Tuş takımı modu düğmeleri gönderme düğmeleri görevi görür. Seçilen mod zaten etkinse, X-Sense yeni bir etkinlik yayınlamayabilir; bu nedenle, kodu gönderirken şu anda etkin olmayan mod düğmelerinden birini seçin.
 

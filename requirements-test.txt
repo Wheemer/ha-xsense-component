@@ -7,3 +7,5 @@ PyTurboJPEG==2.6.1
 av==19.0.2
 ha-ffmpeg==3.2.2
 voluptuous-serialize==2.7.0
+# Native MQTT config flow imports the Supervisor client on current HA.
+aiohasupervisor==0.11.0

@@ -63,7 +63,7 @@ ____________________________________________________________
   HACS डैशबोर्ड में सेटिंग्स में जाएँ और इस रिपॉजिटरी को कस्टम स्रोत के रूप में जोड़ें।
 
 3. **रिपॉजिटरी जोड़ें**:
-  रिपॉजिटरी का URL दर्ज करें: `https://github.com/Jarnsen/ha-xsense-component_test`
+  रिपॉजिटरी का URL दर्ज करें: `https://github.com/Wheemer/ha-xsense`
 
   ![HACS custom repository screen](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/48c23cf0-a212-4889-8d08-f995ff2fd5d7)
 
@@ -212,7 +212,7 @@ ____________________________________________________________
 <!-- xsense-cache-entry-ownership -->
 स्थानीय रिकॉर्डिंग का स्वामित्व हर एकीकरण प्रविष्टि के लिए अलग से दर्ज किया जाता है। एक प्रविष्टि का कैश साफ़ करने पर दूसरी प्रविष्टि द्वारा रखी गई रिकॉर्डिंग सुरक्षित रहती हैं। मौजूदा कैश नियंत्रणों में कोई बदलाव नहीं है।
 
-[![Blueprint import करें](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FJarnsen%2Fha-xsense-component_test%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fcamera_ai_notification.yaml)
+[![Blueprint import करें](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fcamera_ai_notification.yaml)
 
 Camera Motion मौजूदा Detected/Clear स्थिति के लिए binary sensor और हर नई detection के लिए एक बार होने वाला Motion event, दोनों रूपों में उपलब्ध है। AI Detection एक बार होने वाला event है। `event.received` के लिए `options.event_type` ज़रूरी है: गति के लिए `motion` या समर्थित AI प्रकार जैसे `person` चुनें। Blueprint `xsense_camera_event` इस्तेमाल करता है और चुनी गई entity के अनुसार फ़िल्टर करता है।
 
@@ -240,11 +240,11 @@ SKP0A कीपैड प्रत्येक व्यक्तिगत क�
 
 एक चयनित कोड के लिए Home Assistant क्रियाएं चलाने के लिए शामिल सिंगल-कोड ब्लूप्रिंट का उपयोग करें। आपको वैकल्पिक रूप से कोड सबमिट करने के लिए Home, Away, या Disarmed मोड बटन की आवश्यकता हो सकती है, और वैकल्पिक रूप से स्वचालन को एक कीपैड सीरियल नंबर तक सीमित कर सकते हैं।
 
-[![ब्लूप्रिंट आयात करें](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FJarnsen%2Fha-xsense-component_test%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_action.yaml)
+[![ब्लूप्रिंट आयात करें](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_action.yaml)
 
 जब आप चाहते हैं कि एक ऑटोमेशन कई कीपैड कोड को विभिन्न Home Assistant क्रियाओं में मैप करे तो राउटर ब्लूप्रिंट का उपयोग करें।
 
-[![राउटर ब्लूप्रिंट आयात करें](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FJarnsen%2Fha-xsense-component_test%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_router.yaml)
+[![राउटर ब्लूप्रिंट आयात करें](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_router.yaml)
 
 कीपैड मोड बटन सबमिट बटन के रूप में कार्य करते हैं। यदि चयनित मोड पहले से ही सक्रिय है, तो X-Sense एक नया ईवेंट प्रकाशित नहीं कर सकता है, इसलिए कोड सबमिट करते समय वर्तमान में निष्क्रिय मोड बटनों में से एक चुनें।
 

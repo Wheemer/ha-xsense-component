@@ -50,7 +50,7 @@ ____________________________________________________________
   Masuk ke pengaturan HACS dan tambahkan repositori sebagai sumber kustom.
 
 3. **Tambahkan repositori**:
-  Masukkan URL repositori: `https://github.com/Jarnsen/ha-xsense-component_test`
+  Masukkan URL repositori: `https://github.com/Wheemer/ha-xsense`
 
 4. **Unduh dan pasang integrasi**:
   Cari integrasi di HACS, unduh, lalu pasang. Setelah itu konfigurasi dilakukan dari antarmuka Home Assistant.
@@ -72,7 +72,7 @@ Setelah instalasi dan konfigurasi berhasil, integrasi akan terlihat di Home Assi
 
 ![X-Sense device sharing screen](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/9cc18693-5f37-49c5-a67d-22602fa7eef5)
 
-2. Tambahkan `https://github.com/Jarnsen/ha-xsense-component_test` sebagai repositori khusus di HACS.
+2. Tambahkan `https://github.com/Wheemer/ha-xsense` sebagai repositori khusus di HACS.
 
 ![HACS download screen](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/3220c686-f53f-4766-9523-e3272a6ff104)
 
@@ -214,7 +214,7 @@ Rekaman kartu SD kamera muncul di X-Sense Recordings. Hanya pemutaran yang merup
 <!-- xsense-cache-entry-ownership -->
 Kepemilikan rekaman lokal dilacak per entri integrasi. Menghapus cache satu entri tetap mempertahankan rekaman yang disimpan oleh entri lain. Kontrol cache yang ada tidak berubah.
 
-[![Impor blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FJarnsen%2Fha-xsense-component_test%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fcamera_ai_notification.yaml)
+[![Impor blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fcamera_ai_notification.yaml)
 
 Gerakan kamera tersedia sebagai sensor biner Terdeteksi/Bebas dan sebagai event Motion satu kali untuk setiap deteksi baru. AI Detection adalah event satu kali. Untuk `event.received`, `options.event_type` wajib diisi: `motion` untuk gerakan atau jenis AI yang didukung seperti `person`. Blueprint menggunakan `xsense_camera_event` dengan filter entitas yang dipilih.
 
@@ -242,11 +242,11 @@ Papan tombol SKP0A tidak mempublikasikan setiap penekanan tombol individual. Ini
 
 Gunakan cetak biru kode tunggal yang disertakan untuk menjalankan tindakan Home Assistant untuk satu kode yang dipilih. Anda juga dapat meminta tombol mode Home, Away, atau Disarmed digunakan untuk mengirimkan kode, dan secara opsional membatasi otomatisasi ke satu nomor seri keypad.
 
-[![Impor Cetak Biru](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FJarnsen%2Fha-xsense-component_test%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_action.yaml)
+[![Impor Cetak Biru](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_action.yaml)
 
 Gunakan cetak biru router ketika Anda ingin satu otomatisasi memetakan beberapa kode keypad ke tindakan Home Assistant yang berbeda.
 
-[![Impor Cetak Biru Router](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FJarnsen%2Fha-xsense-component_test%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_router.yaml)
+[![Impor Cetak Biru Router](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_router.yaml)
 
 Tombol mode keypad berfungsi sebagai tombol kirim. Jika mode yang dipilih sudah aktif, X-Sense mungkin tidak menerbitkan acara baru, jadi pilih salah satu tombol mode yang saat ini tidak aktif saat mengirimkan kode.
 

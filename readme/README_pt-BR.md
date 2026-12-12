@@ -64,7 +64,7 @@ ____________________________________________________________
   Navegue até as configurações no painel do HACS e adicione o repositório como uma fonte personalizada.
 
 3. **Adicione o repositório**:
-  Informe a URL do repositório: `https://github.com/Jarnsen/ha-xsense-component_test`
+  Informe a URL do repositório: `https://github.com/Wheemer/ha-xsense`
 
   ![HACS repository selection screen](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/48c23cf0-a212-4889-8d08-f995ff2fd5d7)
 
@@ -133,7 +133,7 @@ As gravações do cartão SD da câmera aparecem em X-Sense Recordings. Apenas a
 <!-- xsense-cache-entry-ownership -->
 A propriedade das gravações locais é registrada por entrada da integração. Limpar uma entrada preserva as gravações mantidas por outra entrada. Os controles de cache existentes permanecem inalterados.
 
-[![Importar blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FJarnsen%2Fha-xsense-component_test%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fcamera_ai_notification.yaml)
+[![Importar blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fcamera_ai_notification.yaml)
 
 O movimento da câmera está disponível como sensor binário Detectado/Livre e também como um evento Motion único para cada nova detecção. AI Detection continua sendo um evento único. Com `event.received`, `options.event_type` é obrigatório: `motion` para movimento ou um tipo de IA compatível, como `person`. O blueprint usa `xsense_camera_event`, filtrado pela entidade selecionada.
 
@@ -161,11 +161,11 @@ O teclado SKP0A não publica cada pressionamento de tecla individual. Ele public
 
 Use o blueprint de código único incluído para executar ações Home Assistant para um código selecionado. Opcionalmente, você pode exigir o botão de modo Home, Away ou Disarmed usado para enviar o código e, opcionalmente, limitar a automação a um número de série do teclado.
 
-[![Importar projeto](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FJarnsen%2Fha-xsense-component_test%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_action.yaml)
+[![Importar projeto](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_action.yaml)
 
 Use o esquema do roteador quando desejar que uma automação mapeie vários códigos do teclado para diferentes ações Home Assistant.
 
-[![Importar projeto do roteador](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FJarnsen%2Fha-xsense-component_test%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_router.yaml)
+[![Importar projeto do roteador](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_router.yaml)
 
 Os botões de modo do teclado funcionam como botões de envio. Se o modo selecionado já estiver ativo, X-Sense pode não publicar um novo evento, então escolha um dos botões de modo atualmente inativos ao enviar um código.
 

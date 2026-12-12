@@ -20,7 +20,7 @@ Tämä integraatio asennetaan HACS:n mukautettuna repositoriona. Jos päivitys e
 
 Entity changes: [X-Sense Entity Changes](../ENTITY_CHANGES.md).
 ## Asennus
-Lisää HACS:ssa mukautettu arkisto `https://github.com/Jarnsen/ha-xsense-component_test`, lataa integraatio, noudata HACS:n uudelleenkäynnistysohjetta ja määritä integraatio Home Assistantille luodulla X-Sense-tilillä.
+Lisää HACS:ssa mukautettu arkisto `https://github.com/Wheemer/ha-xsense`, lataa integraatio, noudata HACS:n uudelleenkäynnistysohjetta ja määritä integraatio Home Assistantille luodulla X-Sense-tilillä.
 
 
 ## Yksityiskohtainen käyttöönotto kuvakaappauksilla
@@ -29,7 +29,7 @@ Lisää HACS:ssa mukautettu arkisto `https://github.com/Jarnsen/ha-xsense-compon
 
 ![X-Sense device sharing screen](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/9cc18693-5f37-49c5-a67d-22602fa7eef5)
 
-2. Lisää HACSissa mukautetuksi repositorioksi `https://github.com/Jarnsen/ha-xsense-component_test`.
+2. Lisää HACSissa mukautetuksi repositorioksi `https://github.com/Wheemer/ha-xsense`.
 
 ![HACS download screen](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/3220c686-f53f-4766-9523-e3272a6ff104)
 
@@ -68,7 +68,7 @@ Kameran SD-korttitallenteet näkyvät X-Sense Recordings:ssä. Ainoastaan ​​
 <!-- xsense-cache-entry-ownership -->
 Paikallisten tallenteiden omistajuutta seurataan erikseen kullekin integraatiomääritykselle. Yhden määrityksen tyhjentäminen säilyttää toisen määrityksen säilyttämät tallenteet. Nykyiset välimuistin hallintatoiminnot pysyvät ennallaan.
 
-[![Tuo blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FJarnsen%2Fha-xsense-component_test%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fcamera_ai_notification.yaml)
+[![Tuo blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fcamera_ai_notification.yaml)
 
 Kameran liike on käytettävissä sekä Havaittu/Vapaa-binäärianturina että kertaluonteisena Motion-tapahtumana jokaiselle uudelle havainnolle. AI Detection on kertaluonteinen tapahtuma. `event.received` edellyttää `options.event_type`-asetusta: `motion` liikkeelle tai tuettu AI-tyyppi, kuten `person`. Blueprint käyttää `xsense_camera_event`-tapahtumaa ja suodattaa valitun entiteetin mukaan.
 
@@ -96,11 +96,11 @@ SKP0A-näppäimistö ei julkaise jokaista yksittäistä näppäinpainallusta. Se
 
 Käytä mukana toimitettua yhden koodin suunnitelmaa Home Assistant-toimintojen suorittamiseen yhdelle valitulle koodille. Voit halutessasi vaatia Home-, Away- tai Disarmed-tilapainiketta, jota käytetään koodin lähettämiseen, ja valinnaisesti voit rajoittaa automaation yhteen näppäimistön sarjanumeroon.
 
-[![Tuo Blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FJarnsen%2Fha-xsense-component_test%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_action.yaml)
+[![Tuo Blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_action.yaml)
 
 Käytä reitittimen suunnitelmaa, kun haluat yhden automaation yhdistävän useita näppäimistökoodeja eri Home Assistant-toimintoihin.
 
-[![Tuo reitittimen suunnitelma](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FJarnsen%2Fha-xsense-component_test%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_router.yaml)
+[![Tuo reitittimen suunnitelma](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_router.yaml)
 
 Näppäimistön tilan painikkeet toimivat lähetyspainikkeina. Jos valittu tila on jo aktiivinen, X-Sense ei välttämättä julkaise uutta tapahtumaa, joten valitse jokin tällä hetkellä ei-aktiivisista tilan painikkeista, kun lähetät koodin.
 

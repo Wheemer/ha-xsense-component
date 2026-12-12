@@ -20,7 +20,7 @@ See integratsioon paigaldatakse HACS-i kohandatud repositooriumina. Kui uuendus 
 
 Entity changes: [X-Sense Entity Changes](../ENTITY_CHANGES.md).
 ## Paigaldamine
-Lisage HACS-is kohandatud repositoorium `https://github.com/Jarnsen/ha-xsense-component_test`, laadige integratsioon alla, järgige HACS-i taaskäivituse juhiseid ja seadistage integratsioon Home Assistanti jaoks loodud X-Sense kontoga.
+Lisage HACS-is kohandatud repositoorium `https://github.com/Wheemer/ha-xsense`, laadige integratsioon alla, järgige HACS-i taaskäivituse juhiseid ja seadistage integratsioon Home Assistanti jaoks loodud X-Sense kontoga.
 
 
 ## Üksikasjalik seadistus ekraanipiltidega
@@ -29,7 +29,7 @@ Lisage HACS-is kohandatud repositoorium `https://github.com/Jarnsen/ha-xsense-co
 
 ![X-Sense device sharing screen](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/9cc18693-5f37-49c5-a67d-22602fa7eef5)
 
-2. Lisa HACS-is kohandatud hoidlaks `https://github.com/Jarnsen/ha-xsense-component_test`.
+2. Lisa HACS-is kohandatud hoidlaks `https://github.com/Wheemer/ha-xsense`.
 
 ![HACS download screen](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/3220c686-f53f-4766-9523-e3272a6ff104)
 
@@ -68,7 +68,7 @@ Kaamera SD-kaardi salvestused kuvatakse X-Sense Recordings-s. Ainult taasesitus 
 <!-- xsense-cache-entry-ownership -->
 Kohalike salvestiste omandiõigust jälgitakse iga integratsioonikirje jaoks eraldi. Ühe kirje tühjendamine säilitab teise kirje hoitavad salvestised. Olemasolevad vahemälu juhtnupud jäävad muutumatuks.
 
-[![Impordi blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FJarnsen%2Fha-xsense-component_test%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fcamera_ai_notification.yaml)
+[![Impordi blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fcamera_ai_notification.yaml)
 
 Kaamera liikumine on saadaval nii Tuvastatud/Vaba binaarandurina kui ka ühekordse Motion-sündmusena iga uue tuvastuse jaoks. AI Detection on ühekordne sündmus. `event.received` nõuab välja `options.event_type`: liikumise jaoks `motion` või toetatud AI-tüüp, näiteks `person`. Blueprint kasutab sündmust `xsense_camera_event` ja filtreerib valitud olemi järgi.
 
@@ -96,11 +96,11 @@ Klaviatuur SKP0A ei avalda iga üksikut klahvivajutust. See avaldab klahvistiku 
 
 Kasutage kaasasolevat ühe koodi kavandit, et käivitada Home Assistant toiminguid ühe valitud koodi jaoks. Soovi korral saate koodi edastamiseks nõuda režiiminuppu Home, Away või Disarmed ja valikuliselt piirata automatiseerimist ühe klahvistiku seerianumbriga.
 
-[![Impordi plaan](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FJarnsen%2Fha-xsense-component_test%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_action.yaml)
+[![Impordi plaan](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_action.yaml)
 
 Kasutage ruuteri kavandit, kui soovite, et üks automaatika seostaks mitu klahvistiku koodi erinevate Home Assistant toimingutega.
 
-[![Importige ruuteri plaan](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FJarnsen%2Fha-xsense-component_test%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_router.yaml)
+[![Importige ruuteri plaan](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_router.yaml)
 
 Klaviatuurirežiimi nupud toimivad esitamisnuppudena. Kui valitud režiim on juba aktiivne, ei pruugi X-Sense uut sündmust avaldada, seega valige koodi esitamisel üks hetkel passiivse režiimi nuppudest.
 

@@ -651,6 +651,8 @@ async def test_captured_sbs50_topics_through_mosquitto(tmp_path, monkeypatch, mo
             stderr=asyncio.subprocess.DEVNULL,
         )
     hass = HomeAssistant(str(tmp_path))
+    # Replay dependencies are preinstalled; never invoke pip inside the lab.
+    hass.config.skip_pip = True
     loader.async_setup(hass)
     hass.config_entries = config_entries.ConfigEntries(hass, {})
     remove = []

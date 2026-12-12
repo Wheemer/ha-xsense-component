@@ -3284,9 +3284,9 @@ async def test_mailbox_mute_uses_apk_payload_shape(device_type):
         ("LP/R-SCA(VL)-0G", "appXp0amrMute"),
         ("XS0D-MR", "appMute"),
         ("XC0C-MR", "app2ndMute"),
-        ("SC01-MR", "app2ndMute"),
-        ("XP0H-MR", "app2ndMute"),
-        ("XP0P-MR", "app2ndMute"),
+        ("SC01-MR", "appSc07mrMute"),
+        ("XP0H-MR", "appSc07mrMute"),
+        ("XP0P-MR", "appSc07mrMute"),
     ],
 )
 async def test_sbs50_child_mute_uses_apk_payload_shape(device_type, expected_shadow):
@@ -4495,6 +4495,7 @@ async def test_light_scene_uses_apk_scene_payload_shape(
 async def test_light_schedule_api_uses_apk_biz_codes_and_payloads():
     client = async_xsense.AsyncXSense()
     station = FakeXSenseStation("SBS50")
+    station.data["timeZoneValid"] = True
     station.entity_id = "station-id"
     device = fake_child_device(
         "SSL51",
@@ -4587,6 +4588,7 @@ async def test_light_schedule_api_uses_apk_biz_codes_and_payloads():
 async def test_sma0a_schedule_api_uses_apk_biz_codes_and_payloads():
     client = async_xsense.AsyncXSense()
     station = FakeXSenseStation("SBS50")
+    station.data["timeZoneValid"] = True
     station.entity_id = "station-id"
     device = fake_child_device(
         "SMA0A",
@@ -7005,7 +7007,7 @@ async def test_camera_local_video_helpers_use_apk_sd_playback_payloads():
     slices = await client.retrieve_camera_local_videos(camera, 100, 120)
     playback = await client.play_camera_local_video(camera, 100, 120)
     await client.stop_camera_local_video(camera)
-    sd_format = await client.query_camera_sd_card_format(camera)
+    sd_format = await client.query_camera_sd_card_format(camera, queue_id="format-job")
 
     assert slices["videoSlices"][0]["startTime"] == 100
     assert playback == "https://example/local.m3u8"
@@ -7022,7 +7024,7 @@ async def test_camera_local_video_helpers_use_apk_sd_playback_payloads():
         ("/device/stopPlayLocalVideo", {"serialNumber": "cam-sn"}),
         (
             "/device/querySdCardFormat",
-            {"serialNumber": "cam-sn", "queueId": "cam-sn"},
+            {"serialNumber": "cam-sn", "queueId": "format-job"},
         ),
     ]
 
