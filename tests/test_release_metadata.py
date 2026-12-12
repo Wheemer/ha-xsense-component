@@ -162,7 +162,7 @@ def test_runtime_requirements_match_manifest():
 
 def test_manifest_declares_compatible_aws_and_mqtt_runtime_requirements():
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
-    assert {"boto3>=1.34.131", "botocore>=1.34.131", "paho-mqtt>=2.1.0"} <= set(
+    assert {"boto3>=1.37.1", "botocore>=1.37.1", "paho-mqtt>=2.1.0"} <= set(
         manifest["requirements"]
     )
 
